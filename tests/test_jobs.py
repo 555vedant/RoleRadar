@@ -69,7 +69,7 @@ def test_himalayas_remote_normalization_and_optional_bearer_auth(monkeypatch):
     assert requests[0][0] == "https://himalayas.app/jobs/api/search"
     assert requests[0][1]["params"] == {
         "q": "Data Analyst",
-        "limit": 5,
+        "limit": 10,
         "seniority": "Senior",
         "employment_type": "Full-time",
         "offset": 0,
@@ -98,7 +98,7 @@ def test_jooble_regional_payload_and_salary_normalization(monkeypatch):
                         "salary": "INR 500,000 - 700,000 per year",
                         "company": "Example Co",
                         "type": "Full-time",
-                        "link": "https://jobs.example.com/456",
+                        "link": "https://jooble.org/jdp/456",
                         "updated": "2026-12-01",
                     }
                 ],
@@ -128,6 +128,8 @@ def test_jooble_regional_payload_and_salary_normalization(monkeypatch):
     assert posting.salary_currency == "INR"
     assert posting.salary_period == "year"
     assert posting.employment_type == "Full-time"
+    assert str(posting.url) == "https://jooble.org/jdp/456"
+    assert result.sources_queried == ["Jooble", "Himalayas"]
     assert result.provider_totals["Jooble"] == 1
     assert calls[0][0] == "https://jooble.org/api/test-jooble-key"
     assert calls[0][1]["json"] == {
@@ -324,7 +326,141 @@ def test_remote_search_uses_worldwide_himalayas_without_jooble(monkeypatch):
     assert jooble_calls == []
     assert "country" not in himalayas_calls[0]["params"]
     assert [posting.source for posting in result.postings] == ["Himalayas"]
+    assert result.sources_queried == ["Himalayas"]
     assert any("worldwide remote coverage" in note for note in result.source_caveats)
+
+
+def test_entry_level_filter_excludes_senior_and_unverified_jooble_postings(monkeypatch):
+    monkeypatch.setenv("JOOBLE_API_KEY", "test-jooble-key")
+    monkeypatch.delenv("JOOBLE_COUNTRY", raising=False)
+    monkeypatch.delenv("HIMALAYAS_API_KEY", raising=False)
+
+    def fake_post(url, **kwargs):
+        return Response(
+            {
+                "totalCount": 5,
+                "jobs": [
+                    {
+                        "id": "entry",
+                        "title": "Entry-Level Data Analyst",
+                        "company": "Entry Co",
+                        "link": "https://jooble.org/jdp/entry",
+                    },
+                    {
+                        "id": "senior",
+                        "title": "Senior Data Analyst",
+                        "company": "Senior Co",
+                        "link": "https://jooble.org/jdp/senior",
+                    },
+                    {
+                        "id": "sr",
+                        "title": "Sr. Data Analyst",
+                        "link": "https://jooble.org/jdp/sr",
+                    },
+                    {
+                        "id": "unknown",
+                        "title": "Data Analyst",
+                        "snippet": "Work alongside senior analysts.",
+                        "company": "Unknown Co",
+                        "link": "https://jooble.org/jdp/unknown",
+                    },
+                    {
+                        "id": "experience-senior",
+                        "title": "Data Analyst",
+                        "snippet": "Requires 6+ years of experience.",
+                        "link": "https://jooble.org/jdp/experience-senior",
+                    },
+                    {
+                        "id": "bad-link",
+                        "title": "Entry-Level Data Analyst",
+                        "link": "http://jooble.org/jdp/bad-link",
+                    },
+                ],
+            }
+        )
+
+    monkeypatch.setattr("src.app.jobs.httpx.post", fake_post)
+    monkeypatch.setattr(
+        "src.app.jobs.httpx.get", lambda url, **kwargs: Response({"jobs": []})
+    )
+    result = JobProvider().search(
+        SearchPlan(
+            role="Data Analyst",
+            location="Austin, Texas",
+            title_variants=["Entry level Data Analyst"],
+            target_postings=10,
+            work_mode="On-site",
+            seniority="Entry level",
+        )
+    )
+
+    assert [posting.id for posting in result.postings] == ["jooble:entry"]
+    assert all(
+        not any(marker in posting.title.casefold() for marker in ("senior", "principal", "lead"))
+        for posting in result.postings
+    )
+    assert any("explicit title or experience seniority" in note for note in result.source_caveats)
+    assert any("without explicit seniority evidence" in note for note in result.source_caveats)
+    assert any("omitted because the source did not provide a safe HTTPS" in note for note in result.source_caveats)
+
+
+def test_entry_level_filter_is_applied_to_himalayas_and_uses_supported_filter_value(monkeypatch):
+    monkeypatch.delenv("JOOBLE_API_KEY", raising=False)
+    monkeypatch.delenv("JOOBLE_COUNTRY", raising=False)
+    monkeypatch.delenv("HIMALAYAS_API_KEY", raising=False)
+    requests = []
+
+    def fake_get(url, **kwargs):
+        requests.append(kwargs)
+        return Response(
+            {
+                "jobs": [
+                    {
+                        "id": "junior",
+                        "title": "Junior Data Analyst",
+                        "applicationLink": "http://invalid.example/job",
+                        "guid": "https://himalayas.app/jobs/junior",
+                    },
+                    {
+                        "id": "senior",
+                        "title": "Senior Data Analyst",
+                        "applicationLink": "https://himalayas.app/jobs/senior",
+                    },
+                    {
+                        "id": "source-entry",
+                        "title": "Data Analyst",
+                        "seniority": "Entry-level",
+                        "applicationLink": "https://himalayas.app/jobs/source-entry",
+                    },
+                    {
+                        "id": "source-senior",
+                        "title": "Data Analyst",
+                        "seniority": "Senior",
+                        "applicationLink": "https://himalayas.app/jobs/source-senior",
+                    },
+                ]
+            }
+        )
+
+    monkeypatch.setattr("src.app.jobs.httpx.get", fake_get)
+    result = JobProvider().search(
+        SearchPlan(
+            role="Data Analyst",
+            location="United States",
+            title_variants=["Entry level Data Analyst"],
+            target_postings=5,
+            work_mode="Remote",
+            seniority="Entry level",
+        )
+    )
+
+    assert [posting.id for posting in result.postings] == [
+        "himalayas:junior",
+        "himalayas:source-entry",
+    ]
+    assert str(result.postings[0].url) == "https://himalayas.app/jobs/junior"
+    assert requests[0]["params"]["seniority"] == "Entry-level"
+    assert any("explicit title or experience seniority" in note for note in result.source_caveats)
 
 
 def test_posting_date_window_excludes_old_records_and_notes_undated_records(monkeypatch):

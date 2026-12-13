@@ -243,13 +243,23 @@ def _safe_job_url(value: Any) -> str | None:
     value = value.strip()
     try:
         parsed = urlsplit(value)
+        hostname = parsed.hostname
+        _ = parsed.port
     except ValueError:
         return None
-    if parsed.scheme.casefold() != "https" or not parsed.hostname:
+    if parsed.scheme.casefold() != "https" or not hostname:
         return None
     if parsed.username or parsed.password:
         return None
     return value
+
+
+def _first_safe_job_url(*values: Any) -> str | None:
+    for value in values:
+        url = _safe_job_url(value)
+        if url:
+            return url
+    return None
 
 
 def canonical_job_url(value: str) -> str:
@@ -512,6 +522,7 @@ class JobProvider:
 
     def search(self, plan: SearchPlan) -> JobSearchResult:
         postings: list[JobPosting] = []
+        sources_queried: list[str] = []
         totals: dict[str, int] = {}
         caveats = [
             "This integration uses Jooble for U.S.-based regional listings only; Jooble does not provide non-U.S. coverage here.",
@@ -519,12 +530,18 @@ class JobProvider:
             "The date window uses Jooble's last-updated timestamps and Himalayas' publication dates.",
             "Merged postings are deduplicated by canonical URL and company/title/location; Jooble records take precedence on duplicates.",
             "Jooble totalCount is source-reported; Himalayas counts are fetched records, and provider counts are not additive after deduplication.",
+            "Job links are carried through from the source and may expire when a posting closes or is removed.",
         ]
         target_country = _country_for_location(plan.location)
         work_mode = (plan.work_mode or "").strip().casefold().replace("_", "-")
         is_remote = work_mode == "remote"
         is_on_site = work_mode in {"on-site", "onsite"}
         is_hybrid = work_mode == "hybrid"
+        requested_seniority = _requested_seniority(plan.seniority)
+        if plan.seniority and requested_seniority is None:
+            caveats.append(
+                f"The requested seniority value {plan.seniority!r} is not recognized; no seniority filter was applied."
+            )
 
         if is_remote:
             caveats.append(
@@ -545,11 +562,18 @@ class JobProvider:
                 f"does not match the requested location country {target_country.upper()}."
             )
         else:
+            sources_queried.append("Jooble")
             try:
-                jooble_postings, jooble_total = self._search_jooble(plan, target_country)
+                jooble_postings, jooble_total, invalid_links = self._search_jooble(
+                    plan, target_country
+                )
                 postings.extend(jooble_postings)
                 if jooble_total is not None:
                     totals["Jooble"] = jooble_total
+                if invalid_links:
+                    caveats.append(
+                        f"{invalid_links} Jooble listing(s) were omitted because the source did not provide a safe HTTPS job link."
+                    )
             except JobProviderError as exc:
                 caveats.append(str(exc))
 
@@ -566,16 +590,28 @@ class JobProvider:
                 "Himalayas was not queried because it supplies remote listings, not on-site or hybrid inventory."
             )
         else:
-            try:
-                remote_postings, remote_total, missing_salary_period = self._search_himalayas(
-                    plan
+            sources_queried.append("Himalayas")
+            if plan.seniority and requested_seniority == "lead":
+                caveats.append(
+                    "Himalayas has no exact Lead / Principal seniority filter; returned titles are checked locally."
                 )
+            try:
+                (
+                    remote_postings,
+                    remote_total,
+                    missing_salary_period,
+                    invalid_links,
+                ) = self._search_himalayas(plan)
                 postings.extend(remote_postings)
                 totals["Himalayas"] = remote_total
                 if missing_salary_period:
                     caveats.append(
                         "Himalayas salary values without an explicit pay period are retained as disclosed "
                         "but excluded from annual salary statistics."
+                    )
+                if invalid_links:
+                    caveats.append(
+                        f"{invalid_links} Himalayas listing(s) were omitted because no safe HTTPS application or job link was available."
                     )
             except JobProviderError as exc:
                 caveats.append(str(exc))
@@ -608,8 +644,20 @@ class JobProvider:
                     f"{excluded_dates} postings outside the {plan.posted_within_days}-day search window were excluded."
                 )
             unique = dated
+        unique, seniority_excluded, unclassified_seniority = _filter_seniority(
+            unique, plan.seniority
+        )
+        if seniority_excluded:
+            caveats.append(
+                f"{seniority_excluded} posting(s) with explicit title or experience seniority that did not match {plan.seniority!r} were excluded."
+            )
+        if unclassified_seniority and plan.seniority and requested_seniority:
+            caveats.append(
+                f"{unclassified_seniority} posting(s) without explicit seniority evidence in their title or description were excluded to avoid an unverified level match."
+            )
         return JobSearchResult(
             postings=unique[: plan.target_postings],
+            sources_queried=sources_queried,
             provider_totals=totals,
             source_caveats=caveats,
         )
@@ -674,15 +722,19 @@ class JobProvider:
 
     def _search_jooble(
         self, plan: SearchPlan, country: str | None
-    ) -> tuple[list[JobPosting], int | None]:
+    ) -> tuple[list[JobPosting], int | None, int]:
         if not self.jooble_key:
-            return [], None
+            return [], None, 0
         url = f"https://jooble.org/api/{quote(self.jooble_key, safe='')}"
-        page_size = min(50, plan.target_postings)
-        pages_needed = max(1, (plan.target_postings + page_size - 1) // page_size)
+        candidate_limit = plan.target_postings + (
+            min(50, plan.target_postings) if plan.seniority else 0
+        )
+        page_size = min(50, candidate_limit)
+        pages_needed = max(1, (candidate_limit + page_size - 1) // page_size)
         queries = list(dict.fromkeys(plan.title_variants or [plan.role]))[:3]
         results: list[JobPosting] = []
         total_count: int | None = None
+        invalid_links = 0
         for query in queries:
             for page in range(1, pages_needed + 1):
                 payload = self._request_json(
@@ -719,6 +771,7 @@ class JobProvider:
                         continue
                     url_value = _safe_job_url(row.get("link"))
                     if not url_value:
+                        invalid_links += 1
                         continue
                     salary_min, salary_max, currency, period, salary_raw = (
                         _parse_jooble_salary(row.get("salary"), country)
@@ -730,6 +783,7 @@ class JobProvider:
                             company=_field_text(row.get("company")) or None,
                             location=_field_text(row.get("location")) or plan.location,
                             employment_type=_field_text(row.get("type")) or None,
+                            seniority=_field_text(row.get("seniority")) or None,
                             url=url_value,
                             description=_field_text(row.get("snippet"))[:12000],
                             posted_at=_normalize_date(row.get("updated")),
@@ -741,23 +795,27 @@ class JobProvider:
                             source="Jooble",
                         )
                     )
-                    if len(results) >= plan.target_postings:
-                        return results[: plan.target_postings], total_count
+                    if len(results) >= candidate_limit:
+                        return results[:candidate_limit], total_count, invalid_links
                 if len(rows) < page_size:
                     break
-        return results[: plan.target_postings], total_count
+        return results[:candidate_limit], total_count, invalid_links
 
     def _search_himalayas(
         self, plan: SearchPlan
-    ) -> tuple[list[JobPosting], int, bool]:
-        limit = min(100, plan.target_postings)
-        pages_needed = max(1, (plan.target_postings + limit - 1) // limit)
+    ) -> tuple[list[JobPosting], int, bool, int]:
+        candidate_limit = plan.target_postings + (
+            min(50, plan.target_postings) if plan.seniority else 0
+        )
+        limit = min(100, candidate_limit)
+        pages_needed = max(1, (candidate_limit + limit - 1) // limit)
         params: dict[str, Any] = {
             "q": plan.role,
             "limit": limit,
         }
-        if plan.seniority:
-            params["seniority"] = plan.seniority
+        api_seniority = _himalayas_seniority_filter(plan.seniority)
+        if api_seniority:
+            params["seniority"] = api_seniority
         if plan.employment_type:
             params["employment_type"] = plan.employment_type
         headers = (
@@ -767,6 +825,7 @@ class JobProvider:
         )
         results: list[JobPosting] = []
         missing_salary_period = False
+        invalid_links = 0
         endpoint = "https://himalayas.app/jobs/api/search"
         for page in range(pages_needed):
             params["offset"] = page * limit
@@ -777,10 +836,13 @@ class JobProvider:
             if not rows:
                 break
             for row in rows:
-                url_value = _safe_job_url(
-                    row.get("applicationLink") or row.get("guid") or row.get("url")
+                url_value = _first_safe_job_url(
+                    row.get("applicationLink"),
+                    row.get("guid"),
+                    row.get("url"),
                 )
                 if not url_value:
+                    invalid_links += 1
                     continue
                 restrictions = _restriction_text(row.get("locationRestrictions"))
                 if not restrictions:
@@ -812,6 +874,7 @@ class JobProvider:
                         company=_field_text(row.get("companyName")) or None,
                         location=location,
                         employment_type=_field_text(row.get("employmentType")) or None,
+                        seniority=_field_text(row.get("seniority")) or None,
                         url=url_value,
                         description=_field_text(
                             row.get("excerpt") or row.get("description")
@@ -825,11 +888,16 @@ class JobProvider:
                         source="Himalayas",
                     )
                 )
-                if len(results) >= plan.target_postings:
-                    return results[: plan.target_postings], len(results), missing_salary_period
+                if len(results) >= candidate_limit:
+                    return (
+                        results[:candidate_limit],
+                        len(results),
+                        missing_salary_period,
+                        invalid_links,
+                    )
             if len(rows) < limit:
                 break
-        return results[: plan.target_postings], len(results), missing_salary_period
+        return results[:candidate_limit], len(results), missing_salary_period, invalid_links
 
 
 def _matches_work_mode(job: JobPosting, work_mode: str | None) -> bool:
@@ -852,6 +920,119 @@ def _matches_work_mode(job: JobPosting, work_mode: str | None) -> bool:
             re.search(r"\bhybrid\b", text)
         )
     return mode in text
+
+
+def _requested_seniority(value: str | None) -> str | None:
+    if not value:
+        return None
+    text = re.sub(r"[\W_]+", " ", value.casefold()).strip()
+    if re.search(r"\b(?:director|executive|chief|vice president|vp|head of)\b", text):
+        return "executive"
+    if re.search(r"\b(?:lead|principal|staff|distinguished)\b", text):
+        return "lead"
+    if re.search(r"\b(?:senior|sr)\b", text):
+        return "senior"
+    if re.search(r"\b(?:mid level|intermediate)\b", text):
+        return "mid"
+    if re.search(
+        r"\b(?:entry level|junior|jr|intern|internship|new grad|new graduate|recent graduate|early career)\b",
+        text,
+    ):
+        return "entry"
+    return None
+
+
+def _posting_seniority(
+    title: str, description: str, source_seniority: str | None
+) -> str | None:
+    text = title.casefold()
+    title_level = None
+    for level, pattern in (
+        (
+            "executive",
+            r"\b(?:director|executive|chief|vice president|vp|head of)\b",
+        ),
+        (
+            "lead",
+            r"\b(?:lead|principal|staff\s+(?:engineer|developer|scientist|analyst|architect|designer)|distinguished)\b",
+        ),
+        ("senior", r"\b(?:senior|sr\.?(?=\s|$))"),
+        ("mid", r"\b(?:mid[\s-]+level|intermediate)\b"),
+        (
+            "entry",
+            r"\b(?:entry[\s-]+level|junior|jr\.?(?=\s|$)|intern(?:ship)?|graduate|new[\s-]+grad(?:uate)?|recent[\s-]+grad(?:uate)?|early[\s-]+career)\b",
+        ),
+    ):
+        if re.search(pattern, text):
+            title_level = level
+            break
+
+    experience_levels: list[str] = []
+    description_text = description.casefold()
+    experience_patterns = (
+        (r"\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years?|yrs?)\b", 1),
+        (
+            r"\b(?:minimum(?: of)?|at least|requires?|required|must have)\s*(\d{1,2})\s*(?:\+|plus)?\s*(?:years?|yrs?)\b",
+            1,
+        ),
+        (
+            r"\b(\d{1,2})\s*\+\s*(?:years?|yrs?)\s+(?:of\s+)?(?:(?:relevant|professional)\s+)?experience\b",
+            1,
+        ),
+        (
+            r"\b(\d{1,2})\s*(?:years?|yrs?)\s+(?:of\s+)?(?:(?:relevant|professional)\s+)?experience\s+(?:required|minimum)\b",
+            1,
+        ),
+    )
+    for pattern, year_group in experience_patterns:
+        for match in re.finditer(pattern, description_text):
+            years = int(match.group(year_group))
+            experience_levels.append(
+                "entry" if years <= 2 else "mid" if years <= 4 else "senior"
+            )
+    level_order = {"entry": 0, "mid": 1, "senior": 2, "lead": 3, "executive": 4}
+    source_level = _requested_seniority(source_seniority)
+    levels = [
+        level
+        for level in (source_level, title_level, *experience_levels)
+        if level
+    ]
+    return max(levels, key=level_order.__getitem__) if levels else None
+
+
+def _filter_seniority(
+    postings: list[JobPosting], requested: str | None
+) -> tuple[list[JobPosting], int, int]:
+    """Keep only postings with explicit seniority evidence matching the request."""
+    expected = _requested_seniority(requested)
+    if expected is None:
+        return postings, 0, 0
+    accepted: list[JobPosting] = []
+    excluded = 0
+    unclassified = 0
+    for posting in postings:
+        level = _posting_seniority(
+            posting.title,
+            posting.description,
+            posting.seniority,
+        )
+        if level is None:
+            unclassified += 1
+        elif level == expected:
+            accepted.append(posting)
+        else:
+            excluded += 1
+    return accepted, excluded, unclassified
+
+
+def _himalayas_seniority_filter(value: str | None) -> str | None:
+    """Use only the exact seniority values supported by the Himalayas API."""
+    return {
+        "entry": "Entry-level",
+        "mid": "Mid-level",
+        "senior": "Senior",
+        "executive": "Executive",
+    }.get(_requested_seniority(value))
 
 
 @tool
@@ -943,4 +1124,10 @@ def invoke_approved_search(
         result = JobSearchResult.model_validate_json(serialized)
     except (TypeError, ValueError) as exc:
         raise JobProviderError("Search tool returned an invalid result collection.") from exc
+    if not result.sources_queried and result.postings:
+        result = result.model_copy(
+            update={
+                "sources_queried": sorted({posting.source for posting in result.postings})
+            }
+        )
     return result, warning

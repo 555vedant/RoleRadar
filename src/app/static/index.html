@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoleRadar | Talent Intelligence</title>
+<title>Joveo | Talent Market Scout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@ pre.code{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12px;line
     </div>
   </div>
   <div class="wrap bar">
-    <div class="brand" aria-label="RoleRadar"><span class="word"><span class="b1">Role</span><span class="b2">Radar</span></span></div>
+    <div class="brand" aria-label="Joveo"><span class="word"><span class="b1">Joveo</span></span></div>
     <div class="tools">
       <div class="status" :class="status" role="status" aria-live="polite"><span class="status-k">Status</span><span class="status-v" x-text="chip"></span></div>
       <button type="button" class="btn btn-s" @click="openPrefs()">Preferences</button>
@@ -437,7 +437,7 @@ function appData(){return{
   empPct(e){const top=Math.max(1,...((this.brief.demand.top_employers)||[]).map(x=>x.posting_count));return Math.round(e.posting_count/top*100)},
 
   money(v){const c=(this.brief&&this.brief.salary&&this.brief.salary.currency)||this.q.currency;if(v==null)return"N/A";try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}catch(e){return`${c} ${Math.round(v).toLocaleString()}`}},
-  safeUrl(u){return/^https?:\/\//i.test(u||"")?u:"#"},
+  safeUrl(u){try{const url=new URL(u);return url.protocol==="https:"?url.href:"#"}catch(e){return"#"}},
   tween(key,to){to=Number(to)||0;if(NOMOTION){this.k[key]=to;return}const s=performance.now(),d=900;const f=t=>{const p=Math.min(1,(t-s)/d);this.k[key]=to*(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
 
   setStatus(s,t,sub){this.status=s;this.title=t;this.sub=sub},

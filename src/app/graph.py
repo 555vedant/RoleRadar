@@ -67,6 +67,7 @@ class ScoutState(TypedDict, total=False):
     provider: str
     postings: list[dict[str, Any]]
     source_caveats: list[str]
+    provider_sources: list[str]
     provider_totals: dict[str, int]
     employment_type: str | None
     retry_count: int
@@ -166,6 +167,7 @@ def intake(state: ScoutState, _config: dict[str, Any], *, store: InMemoryStore) 
         "batch_results": [],
         "tool_warnings": [],
         "source_caveats": [],
+        "provider_sources": [],
         "provider_totals": {},
     }
 
@@ -331,7 +333,7 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
         "fetch_postings",
         "started",
         "Searching the approved public job-board plan.",
-        provider=provider.name,
+        adapter=provider.name,
         retry=state.get("retry_count", 0),
     )
     search_result, tool_warning = invoke_approved_search(plan)
@@ -350,6 +352,13 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
         **state.get("provider_totals", {}),
         **search_result.provider_totals,
     }
+    provider_sources = list(state.get("provider_sources", []))
+    for source in search_result.sources_queried:
+        if source not in provider_sources:
+            provider_sources.append(source)
+    if not provider_sources and postings:
+        provider_sources = sorted({posting.source for posting in postings})
+    provider_name = " + ".join(provider_sources) or "No job sources queried"
     _event(
         state,
         "fetch_postings",
@@ -357,13 +366,14 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
         "Job retrieval finished and duplicate postings were removed.",
         retrieved=len(incoming),
         unique_total=len(postings),
-        provider=provider.name,
+        sources_queried=search_result.sources_queried,
     )
     return {
         "postings": [posting.model_dump(mode="json") for posting in postings],
-        "provider": provider.name,
+        "provider": provider_name,
         "tool_warnings": tool_warnings,
         "source_caveats": source_caveats,
+        "provider_sources": provider_sources,
         "provider_totals": provider_totals,
     }
 

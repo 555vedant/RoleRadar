@@ -51,6 +51,7 @@ class JobPosting(BaseModel):
     company: str | None = None
     location: str | None = None
     employment_type: str | None = None
+    seniority: str | None = None
     url: HttpUrl
     description: str = ""
     posted_at: str | None = None
@@ -64,6 +65,7 @@ class JobPosting(BaseModel):
 
 class JobSearchResult(BaseModel):
     postings: list[JobPosting] = Field(default_factory=list)
+    sources_queried: list[str] = Field(default_factory=list)
     provider_totals: dict[str, int] = Field(default_factory=dict)
     source_caveats: list[str] = Field(default_factory=list)
 
