@@ -1,0 +1,67 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "seniority": null,
+  "work_mode": null,
+  "generated_at": "2026-12-13T14:22:43.189882+00:00",
+  "summary": "No matched postings were returned for Data Analyst in Bangalore from Adzuna (not configured). This is a source/search limitation, not evidence that the market has no openings.",
+  "summary_evidence_posting_ids": [],
+  "observed_postings": 0,
+  "observed_posting_ids": [],
+  "salary": {
+    "currency": "USD",
+    "period": "year",
+    "disclosed_postings": 0,
+    "disclosure_count": 0,
+    "disclosure_rate": 0.0,
+    "disclosure_evidence_posting_ids": [],
+    "disclosed_salary_posting_ids": [],
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "iqr": null,
+    "evidence_posting_ids": [],
+    "unavailable_reason": "No usable disclosed salary observations were available."
+  },
+  "demand": {
+    "observed_postings": 0,
+    "dated_postings": 0,
+    "recency_window_days": 30,
+    "recent_postings": 0,
+    "recent_posting_rate": null,
+    "dated_posting_ids": [],
+    "recent_posting_ids": [],
+    "top_employers": []
+  },
+  "top_skills": [],
+  "insights": [],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band": "Insufficient evidence to recommend a salary band",
+    "skills_to_highlight": [],
+    "salary_band_evidence_posting_ids": [],
+    "skills_evidence_posting_ids": []
+  },
+  "hiring_outlook": "Hard to fill",
+  "hiring_outlook_reason": "Only 0 matching postings were observed; source coverage and search fit may explain the low count, so this is not a definitive talent-supply estimate.",
+  "hiring_outlook_evidence_posting_ids": [],
+  "run_notes": {
+    "initial_request": "Data Analyst, Bangalore",
+    "questions_asked": [],
+    "answers_given": {},
+    "postings_analyzed": 0,
+    "assumptions": [],
+    "limitations": [
+      "Only 0 matched postings were returned against a target of 100; this is a source-limited observed sample, not a census.",
+      "Jooble was skipped because JOOBLE_API_KEY is not configured.",
+      "Himalayas supplements coverage with remote roles; it is not a census of local or on-site openings."
+    ],
+    "extraction_warnings": [
+      "Batch 1: deterministic taxonomy used; LLM extraction unavailable (GEMINI_API_KEY is not configured)."
+    ],
+    "provider_totals": {},
+    "provider": "Jooble + Himalayas",
+    "fx_source": "Frankfurter public FX API when currency conversion is required"
+  },
+  "evidence": []
+}

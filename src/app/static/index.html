@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Joveo | Talent Market Scout</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20302d;
+      --muted: #65756f;
+      --line: #e1e8e4;
+      --canvas: #f5f7f6;
+      --card: #ffffff;
+      --navy: #18352e;
+      --blue: #19745d;
+      --amber: #9a6b22;
+      --red: #a63e43;
+      --shadow: 0 2px 8px rgba(28, 47, 40, .045);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(24px, calc((100vw - 1200px) / 2)); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0; font-weight: 700; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: var(--navy); color: #fff; font-size: 15px; }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .04em; }
+    .top-right { color: var(--muted); font-size: 12px; }
+    .coverage-notice { padding: 10px 24px; border-bottom: 1px solid #dce8e2; background: #edf5f1; color: #35584a; text-align: center; font-size: 12px; line-height: 1.45; }
+    main { max-width: 1248px; margin: auto; padding: 38px 28px 64px; }
+    .hero { display: block; margin-bottom: 25px; }
+    .eyebrow { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; text-transform: none; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 3.2vw, 38px); line-height: 1.2; letter-spacing: -.035em; font-weight: 650; }
+    .intro { max-width: 670px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .layout { display: grid; grid-template-columns: minmax(280px, 330px) minmax(0, 1fr); align-items: start; gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .form-card { padding: 23px; position: static; }
+    .card-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-title h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+    label { display: block; margin: 15px 0 6px; color: #40514b; font-size: 13px; font-weight: 550; letter-spacing: 0; text-transform: none; }
+    input, select { width: 100%; border: 1px solid #d7e0dc; border-radius: 6px; background: #fff; color: var(--ink); outline: none; padding: 11px 12px; font-size: 14px; }
+    input:focus, select:focus { border-color: #5c9b82; box-shadow: 0 0 0 3px rgba(25,116,93,.1); }
+    .two-col, .optional-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .optional-filters { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 13px; }
+    .optional-filters summary { color: var(--muted); cursor: pointer; font-size: 13px; }
+    .optional-filters[open] summary { margin-bottom: 10px; }
+    .primary { width: 100%; border: 0; border-radius: 6px; background: var(--blue); color: #fff; box-shadow: none; padding: 12px 15px; margin-top: 19px; font-size: 14px; font-weight: 600; }
+    .primary:hover { background: #125e4c; }
+    .primary:disabled { opacity: .6; cursor: wait; }
+    .form-foot { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .workspace { min-width: 0; }
+    .status-strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 16px; min-height: 0; padding: 18px 20px; }
+    .status-left { display: flex; align-items: flex-start; }
+    .status-copy strong, .status-copy span { display: block; }
+    .status-copy strong { font-size: 15px; font-weight: 650; }
+    .status-copy span { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .status-chip { align-self: start; border-radius: 999px; background: #f0f3f1; color: #53625c; padding: 6px 9px; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+    .status-chip.running { background: #eaf3ef; color: #17684f; }
+    .status-chip.completed { background: #eaf3ef; color: #17684f; }
+    .status-chip.paused { background: #f8f1e4; color: #805c1e; }
+    .progress-track { grid-column: 1 / -1; height: 4px; background: #edf1ef; border-radius: 4px; margin-top: 16px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: var(--blue); transition: width .25s ease; }
+    .empty-state { margin-top: 14px; padding: 24px; color: var(--muted); }
+    .empty-state h2 { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 600; }
+    .empty-state p { margin: 0; font-size: 13px; line-height: 1.55; }
+    .subsection-title { margin: 16px 0 9px; color: #40514b; font-size: 13px; font-weight: 600; }
+    .pause-card { display: none; margin-top: 14px; padding: 21px; border-color: #e6dfce; background: #fff; }
+    .pause-card.visible { display: block; }
+    .pause-head { display: flex; align-items: center; gap: 0; margin-bottom: 6px; }
+    .pause-head h2 { margin: 0; font-size: 17px; font-weight: 650; }
+    .pause-head .pause-symbol { display: none; }
+    .pause-description { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+    .question { padding: 7px 0 1px; color: #40514b; font-size: 13px; }
+    .pause-actions { display: flex; gap: 9px; margin-top: 17px; }
+    .pause-actions button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .approve { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .approve:hover { background: #125e4c; }
+    .secondary { background: #fff; color: #46564f; font-size: 13px; }
+    .brief { display: none; margin-top: 14px; overflow: hidden; }
+    .brief.visible { display: block; }
+    .brief-top { padding: 22px 24px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+    .brief-top .eyebrow { color: var(--muted); }
+    .brief-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brief-top h2 { margin: 8px 0 6px; font-size: 24px; line-height: 1.25; letter-spacing: -.025em; font-weight: 650; }
+    .brief-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .export-actions { display: flex; gap: 8px; }
+    .export-actions button { border: 1px solid #d7e0dc; border-radius: 6px; background: #fff; color: #40514b; padding: 8px 10px; font-size: 12px; font-weight: 550; }
+    .export-actions button:hover { background: #f4f7f5; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-bottom: 1px solid var(--line); }
+    .metric { padding: 16px 19px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric-label { color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 550; }
+    .metric-value { margin-top: 5px; font-size: 20px; font-weight: 650; }
+    .metric-note { color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .brief-body { padding: 21px 24px 24px; }
+    .brief-section { margin-top: 23px; }
+    .brief-section:first-child { margin-top: 0; }
+    .brief-section-title { margin-bottom: 11px; align-items: baseline; }
+    .brief-section-title { display: flex; justify-content: space-between; }
+    .brief-section-title h3 { margin: 0; font-size: 15px; font-weight: 650; }
+    .micro { color: var(--muted); font-size: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #f7f9f8; border-radius: 6px; padding: 8px 10px; color: #33433d; font-size: 13px; }
+    .skill-pill strong { color: var(--blue); font-size: 12px; font-weight: 600; }
+    .insight { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 13px 0; }
+    .insight + .insight { border-top: 1px solid var(--line); }
+    .insight-title { font-size: 14px; font-weight: 600; }
+    .insight-finding { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .insight-meta { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+    .confidence-badge { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: #46564f; background: #f7f9f8; font-size: 11px; font-weight: 600; }
+    .confidence-note { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
+    .outlook-panel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: #f7f9f8; }
+    .outlook-panel strong { font-size: 15px; }
+    .outlook-panel p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .outlook-label, .recommendation-label { color: var(--muted); font-size: 12px; font-weight: 550; }
+    .recommendation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .recommendation-item { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .recommendation-value { margin-top: 6px; color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 550; overflow-wrap: anywhere; }
+    .notes-group { margin-top: 13px; }
+    .notes-group:first-child { margin-top: 0; }
+    .notes-group h4 { margin: 0 0 6px; color: #40514b; font-size: 12px; font-weight: 650; }
+    .notes-group p, .notes-group li { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .notes-group p { margin: 3px 0; }
+    .notes-group ul { margin: 0; padding-left: 17px; }
+    .evidence-button { align-self: center; border: 0; background: transparent; padding: 5px 0; color: var(--blue); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .limitations { padding: 0; margin: 0; list-style: none; }
+    .limitations li { position: relative; padding: 5px 0 5px 15px; color: #53625c; font-size: 12px; line-height: 1.5; }
+    .limitations li::before { content: "•"; position: absolute; left: 2px; color: var(--amber); }
+    .evidence-drawer { display: none; margin-top: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: #fafcfb; max-height: 320px; overflow-y: auto; }
+    .evidence-drawer.visible { display: block; }
+    .evidence-row { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .evidence-row:last-child { border-bottom: 0; }
+    .evidence-row a { color: var(--blue); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .evidence-row a:hover { text-decoration: underline; }
+    .evidence-row span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .evidence-button:disabled { color: #8a9690; cursor: default; }
+    .error-card { display: none; margin-top: 14px; padding: 15px 18px; color: var(--red); background: #fff7f7; border-color: #efdada; font-size: 13px; line-height: 1.5; }
+    .error-card.visible { display: block; }
+    .method-notes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 13px; }
+    .method-notes summary { cursor: pointer; color: #40514b; font-size: 13px; font-weight: 550; }
+    .method-notes ul { margin-top: 10px; }
+    .footnote { color: var(--muted); font-size: 12px; margin-top: 22px; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .form-card { position: static; }
+    }
+    @media (max-width: 620px) {
+      .topbar { height: 60px; padding: 0 16px; }
+      .top-right { display: none; }
+      .coverage-notice { padding: 9px 14px; text-align: left; }
+      main { padding: 27px 15px 42px; }
+      .hero { margin-bottom: 18px; }
+      .layout { gap: 14px; }
+      .form-card, .brief-body, .brief-top { padding-left: 17px; padding-right: 17px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric:last-child { border-bottom: 0; }
+      .brief-topline { align-items: flex-start; flex-direction: column; }
+      .pause-actions { flex-wrap: wrap; }
+      .recommendation-grid { grid-template-columns: 1fr; }
+      .outlook-panel { grid-template-columns: 1fr auto; }
+      .outlook-label { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">J</div><div>Joveo <small>Talent market research</small></div></div>
+    <div class="top-right">Hiring market overview</div>
+  </header>
+  <div id="coverage-notice" class="coverage-notice" role="status" aria-live="polite">Coverage: Jooble for U.S. regional listings; Himalayas for remote listings worldwide.</div>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Talent Market Scout</div>
+      <h1>Understand the hiring market.</h1>
+      <p class="intro">Review current job postings, salary ranges, and commonly requested skills for a role and location.</p>
+    </section>
+    <div class="layout">
+      <aside class="card form-card">
+        <div class="card-title"><h2>Search criteria</h2></div>
+        <form id="request-form">
+          <label for="role">Job title</label>
+          <input id="role" required placeholder="e.g. Data Analyst">
+          <label for="location">Location</label>
+          <input id="location" required placeholder="e.g. Bangalore or Texas">
+          <label for="work-mode">Work arrangement</label>
+          <select id="work-mode">
+            <option value="">Any arrangement</option>
+            <option value="On-site">On-site (U.S. only)</option>
+            <option value="Remote">Remote (worldwide)</option>
+            <option value="Hybrid">Hybrid (U.S. listings marked hybrid)</option>
+          </select>
+          <details class="optional-filters">
+            <summary>Optional filters</summary>
+            <label for="seniority">Seniority</label>
+            <select id="seniority"><option value="">Any level</option><option>Entry level</option><option>Mid level</option><option>Senior</option><option>Lead / Principal</option></select>
+            <div class="optional-grid">
+              <div><label for="currency">Salary currency</label><select id="currency"><option>USD</option><option>INR</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select></div>
+              <div><label for="target">Maximum postings</label><select id="target"><option value="1">1</option><option value="50">50</option><option value="100" selected>100</option><option value="200">200</option><option value="500">500</option></select></div>
+            </div>
+          </details>
+          <button class="primary" id="start-button" type="submit">Start search</button>
+          <div class="form-foot">You’ll review the search details before postings are collected.</div>
+        </form>
+      </aside>
+      <section class="workspace">
+        <div class="card status-strip" aria-live="polite">
+          <div class="status-left">
+            <div class="status-copy"><strong id="status-title">Ready to search</strong><span id="status-subtitle">Enter a job title and location to begin.</span></div>
+          </div>
+          <span id="status-chip" class="status-chip">Ready</span>
+          <div id="progress-track" class="progress-track" role="progressbar" aria-label="Search progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+        <div id="empty-state" class="card empty-state">
+          <h2>Your market brief will appear here</h2>
+          <p>Start a search, review its scope, and continue to the results.</p>
+        </div>
+        <section id="pause-card" class="card pause-card" aria-live="polite"></section>
+        <section id="error-card" class="card error-card" role="alert"></section>
+        <section id="brief" class="card brief"></section>
+      </section>
+    </div>
+    <div class="footnote">Results reflect the postings available from the selected sources at the time of the search.</div>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const userIdKey = "joveo-scout-user-id";
+    let userId = localStorage.getItem(userIdKey);
+    if (!userId) {
+      userId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
+      localStorage.setItem(userIdKey, userId);
+    }
+    let threadId = null;
+    let lastEvent = 0;
+    let briefData = null;
+    let polling = false;
+    const progressByNode = {
+      intake: 8,
+      clarify_request: 16,
+      draft_search_plan: 25,
+      approve_search_plan: 35,
+      fetch_postings: 58,
+      broaden_search: 58,
+      start_analysis: 72,
+      dispatch_analysis: 76,
+      extract_batch: 84,
+      reduce_analysis: 94,
+      compose_brief: 100
+    };
+
+    function safeText(value) { return value == null ? "" : String(value); }
+    function element(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+    let pauseFieldId = 0;
+    function field(labelText, value, type = "text") {
+      const wrap = element("div");
+      const label = element("label", "", labelText);
+      const input = element("input");
+      input.id = `pause-field-${++pauseFieldId}`;
+      label.htmlFor = input.id;
+      input.type = type;
+      input.value = safeText(value);
+      wrap.append(label, input);
+      return {wrap, input};
+    }
+    function selectField(labelText, value, options) {
+      const wrap = element("div");
+      const label = element("label", "", labelText);
+      const select = element("select");
+      select.id = `pause-field-${++pauseFieldId}`;
+      label.htmlFor = select.id;
+      options.forEach(([optionValue, optionLabel]) => {
+        const option = element("option", "", optionLabel);
+        option.value = optionValue;
+        select.append(option);
+      });
+      select.value = value || "";
+      wrap.append(label, select);
+      return {wrap, input: select};
+    }
+    function updateCoverageNotice() {
+      const mode = $("#work-mode").value;
+      const messages = {
+        "On-site": "On-site searches use Jooble for U.S. locations only; listings explicitly marked remote are excluded.",
+        Remote: "Remote searches use Himalayas listings worldwide without a country filter; Jooble is not queried.",
+        Hybrid: "Hybrid searches use U.S. Jooble listings marked hybrid; Himalayas is not queried."
+      };
+      $("#coverage-notice").textContent = messages[mode] || "Coverage: Jooble for U.S. regional listings; Himalayas for remote listings worldwide without a country filter.";
+    }
+    function setStatus(status, title, subtitle) {
+      $("#status-title").textContent = title;
+      $("#status-subtitle").textContent = subtitle;
+      const chip = $("#status-chip");
+      const labels = {Ready: "Ready", Running: "In progress", Paused: "Review needed", Completed: "Complete", Cancelled: "Cancelled", Failed: "Error"};
+      chip.textContent = labels[status] || status;
+      chip.className = `status-chip ${status.toLowerCase()}`;
+      $("#progress-track").hidden = !["Running", "Paused", "Completed"].includes(status);
+    }
+    function setProgress(value) {
+      const percent = Math.max(0, Math.min(100, value));
+      $("#progress-bar").style.width = `${percent}%`;
+      $("#progress-track").setAttribute("aria-valuenow", String(percent));
+    }
+    function updateProgress(node) {
+      const next = progressByNode[node];
+      if (next == null) return;
+      const current = Number($("#progress-track").getAttribute("aria-valuenow") || 0);
+      setProgress(Math.max(current, next));
+    }
+    function addEvent(event) {
+      if (event.sequence <= lastEvent) return;
+      lastEvent = event.sequence;
+      updateProgress(event.node);
+    }
+    async function fetchEvents() {
+      if (!threadId) return;
+      const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}/events?after=${lastEvent}`);
+      if (!response.ok) return;
+      const body = await response.json();
+      body.events.forEach(addEvent);
+    }
+    async function refreshStatus() {
+      const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}`);
+      if (!response.ok) throw new Error("Could not retrieve run status.");
+      const run = await response.json();
+      await fetchEvents();
+      if (run.status === "paused") {
+        polling = false;
+        const needsClarification = run.pause?.kind === "clarification";
+        setStatus("Paused", needsClarification ? "A little more information is needed" : "Review the search details", needsClarification ? "Adjust the role or location if needed." : "Confirm the role, location, and search terms before continuing.");
+        renderPause(run.pause);
+      } else if (run.status === "completed") {
+        polling = false;
+        setStatus("Completed", "Your market brief is ready", `${run.brief.observed_postings} matching postings.`);
+        setProgress(100);
+        briefData = run.brief;
+        renderBrief(briefData);
+      } else if (run.status === "cancelled") {
+        polling = false;
+        setStatus("Cancelled", "Search cancelled", "You can change the criteria and start again.");
+        $("#empty-state").hidden = false;
+      } else if (run.status === "failed") {
+        polling = false;
+        setStatus("Failed", "The search could not be completed", "Check the message below and try again.");
+        $("#error-card").textContent = run.error || "Unknown run error.";
+        $("#error-card").classList.add("visible");
+      }
+    }
+    async function poll() {
+      if (!polling || !threadId) return;
+      try {
+        await refreshStatus();
+      } catch (error) {
+        polling = false;
+        showError(error.message);
+        return;
+      }
+      if (polling) window.setTimeout(poll, 900);
+    }
+    function showError(message) {
+      $("#error-card").textContent = message;
+      $("#error-card").classList.add("visible");
+      setStatus("Failed", "The search could not be completed", "Check the message below and try again.");
+      $("#start-button").disabled = false;
+    }
+    function resetWorkspace() {
+      lastEvent = 0;
+      briefData = null;
+      setProgress(0);
+      $("#empty-state").hidden = true;
+      $("#pause-card").replaceChildren();
+      $("#pause-card").classList.remove("visible");
+      $("#error-card").replaceChildren();
+      $("#error-card").classList.remove("visible");
+      $("#brief").replaceChildren();
+      $("#brief").classList.remove("visible");
+    }
+    function renderPause(pause) {
+      const card = $("#pause-card");
+      card.replaceChildren();
+      card.classList.add("visible");
+      $("#empty-state").hidden = true;
+      const head = element("div", "pause-head");
+      head.append(element("h2", "", pause.kind === "clarification" ? "Refine the search" : "Review the search"));
+      card.append(head, element("p", "pause-description", pause.kind === "clarification" ? "Please check the role and location. You can edit either field before continuing." : "Check the details below. No postings will be collected until you continue."));
+      if (pause.kind === "clarification") {
+        const role = field("Job title", $("#role").value);
+        const location = field("Location", $("#location").value);
+        const grid = element("div", "two-col");
+        grid.append(role.wrap, location.wrap);
+        card.append(grid);
+        (pause.questions || []).forEach((question) => card.append(element("div", "question", question)));
+        const submit = element("button", "approve", "Continue");
+        submit.type = "button";
+        submit.addEventListener("click", () => resumeRun({answers: {}, role: role.input.value, location: location.input.value}));
+        const actions = element("div", "pause-actions");
+        actions.append(submit);
+        card.append(actions);
+      } else if (pause.kind === "plan_approval") {
+        const plan = pause.plan || {};
+        const role = field("Job title", plan.role);
+        const location = field("Location", plan.location);
+        const workMode = selectField("Work arrangement", plan.work_mode, [
+          ["", "Any arrangement"],
+          ["On-site", "On-site (U.S. only)"],
+          ["Remote", "Remote (worldwide)"],
+          ["Hybrid", "Hybrid (U.S. listings marked hybrid)"]
+        ]);
+        const dateRange = selectField("Posting date window", plan.posted_within_days, [
+          ["", "Any date"],
+          ["7", "Last 7 days"],
+          ["14", "Last 14 days"],
+          ["30", "Last 30 days"],
+          ["90", "Last 90 days"],
+          ["180", "Last 180 days"],
+          ["365", "Last 365 days"]
+        ]);
+        workMode.input.addEventListener("change", () => {
+          $("#work-mode").value = workMode.input.value;
+          updateCoverageNotice();
+        });
+        const variants = field("Search terms, separated by commas", (plan.title_variants || []).join(", "));
+        const target = field("Maximum postings", plan.target_postings, "number");
+        target.input.min = "1";
+        target.input.max = "500";
+        target.input.required = true;
+        const grid = element("div", "two-col");
+        grid.append(role.wrap, location.wrap, workMode.wrap);
+        const advanced = element("details", "optional-filters");
+        advanced.append(element("summary", "", "Search terms, date range, and result limit"), variants.wrap, dateRange.wrap, target.wrap);
+        card.append(grid, advanced);
+        const actions = element("div", "pause-actions");
+        const approve = element("button", "approve", "Continue to results");
+        approve.type = "button";
+        approve.addEventListener("click", () => {
+          const titleVariants = variants.input.value.split(",").map((value) => value.trim()).filter(Boolean);
+          const edited = {
+            ...plan,
+            role: role.input.value.trim(),
+            location: location.input.value.trim(),
+            work_mode: workMode.input.value || null,
+            posted_within_days: dateRange.input.value ? Number(dateRange.input.value) : null,
+            title_variants: titleVariants.length ? titleVariants : [role.input.value.trim()],
+            target_postings: Number(target.input.value)
+          };
+          resumeRun({approved: true, plan: edited});
+        });
+        const decline = element("button", "secondary", "Cancel");
+        decline.type = "button";
+        decline.addEventListener("click", () => resumeRun({approved: false}));
+        actions.append(approve, decline);
+        card.append(actions);
+      }
+    }
+    function money(value, currency) {
+      if (value == null) return "Not available";
+      try { return new Intl.NumberFormat(undefined, {style: "currency", currency, maximumFractionDigits: 2}).format(value); }
+      catch { return `${currency} ${Math.round(value).toLocaleString()}`; }
+    }
+    function metric(label, value, note) {
+      const wrap = element("div", "metric");
+      wrap.append(element("div", "metric-label", label), element("div", "metric-value", value), element("div", "metric-note", note));
+      return wrap;
+    }
+    function renderBrief(brief) {
+      const container = $("#brief");
+      container.replaceChildren();
+      container.classList.add("visible");
+      $("#pause-card").classList.remove("visible");
+      $("#empty-state").hidden = true;
+      const header = element("div", "brief-top");
+      const topline = element("div", "brief-topline");
+      const label = element("div", "eyebrow", "Market brief");
+      const exports = element("div", "export-actions");
+      const jsonButton = element("button", "", "Export JSON");
+      const mdButton = element("button", "", "Export Markdown");
+      jsonButton.type = mdButton.type = "button";
+      jsonButton.addEventListener("click", () => downloadBrief("json", brief));
+      mdButton.addEventListener("click", () => downloadBrief("md", brief));
+      exports.append(jsonButton, mdButton);
+      topline.append(label, exports);
+      header.append(topline, element("h2", "", `${brief.role} in ${brief.location}`), element("p", "brief-summary", brief.summary));
+      const metrics = element("div", "metrics");
+      const salary = brief.salary || {};
+      const disclosureRate = ((salary.disclosure_rate || 0) * 100).toFixed(1);
+      const disclosureNote = `${salary.disclosed_postings || 0} postings disclosed pay (${disclosureRate}%); ${salary.disclosure_count || 0} usable for calculations`;
+      metrics.append(
+        metric("Postings in sample", safeText(brief.observed_postings), "Matching the selected search"),
+        metric("Median annual salary", salary.median == null ? "Not available" : money(salary.median, salary.currency), disclosureNote),
+        metric("Middle 50% salary range", salary.q1 == null ? "Not available" : `${money(salary.q1, salary.currency)} – ${money(salary.q3, salary.currency)}`, salary.q1 == null ? "Not enough comparable salary data" : "Annualized for comparison")
+      );
+      const body = element("div", "brief-body");
+      const outlook = element("div", "outlook-panel");
+      const outlookIds = brief.hiring_outlook_evidence_posting_ids || [];
+      const outlookEvidence = element("button", "evidence-button", `View ${outlookIds.length} supporting postings`);
+      outlookEvidence.type = "button";
+      outlookEvidence.disabled = !outlookIds.length;
+      outlookEvidence.addEventListener("click", () => showEvidence(outlookIds));
+      outlook.append(
+        element("span", "outlook-label", "Hiring outlook"),
+        element("strong", "", brief.hiring_outlook || "Not available"),
+        outlookEvidence,
+        element("p", "", brief.hiring_outlook_reason || "No outlook reason was provided.")
+      );
+      body.append(outlook);
+      const recommendation = brief.recommendations || {};
+      const recommendationSection = section("Recommendation", "Based on the observed postings");
+      const recommendationGrid = element("div", "recommendation-grid");
+      recommendationGrid.append(
+        recommendationItem("Suggested job title", recommendation.suggested_job_title || brief.role),
+        recommendationItem("Salary band", recommendation.salary_band || "Insufficient evidence"),
+        recommendationItem("Skills to highlight", (recommendation.skills_to_highlight || []).join(", ") || "No recurring skills identified")
+      );
+      recommendationSection.append(recommendationGrid);
+      const recommendationIds = [
+        ...(recommendation.salary_band_evidence_posting_ids || []),
+        ...(recommendation.skills_evidence_posting_ids || [])
+      ];
+      if (recommendationIds.length) {
+        const recommendationEvidence = element("button", "evidence-button", `View ${new Set(recommendationIds).size} supporting postings`);
+        recommendationEvidence.type = "button";
+        recommendationEvidence.addEventListener("click", () => showEvidence([...new Set(recommendationIds)]));
+        recommendationSection.append(recommendationEvidence);
+      }
+      body.append(recommendationSection);
+      const demand = brief.demand || {};
+      const demandSection = section("Recent posting activity", "");
+      if (demand.dated_postings) {
+        demandSection.append(element("p", "brief-summary", `${demand.recent_postings} of ${demand.dated_postings} postings with dates were posted in the last ${demand.recency_window_days} days (${((demand.recent_posting_rate || 0) * 100).toFixed(1)}%).`));
+      } else {
+        demandSection.append(element("p", "brief-summary", "Posting dates were not available for this sample."));
+      }
+      const employers = (demand.top_employers || []).slice(0, 5);
+      if (employers.length) {
+        demandSection.append(element("h4", "subsection-title", "Employers with the most postings"));
+        const employerPills = element("div", "pills");
+        employers.forEach((employer) => employerPills.append(element("div", "skill-pill", `${employer.employer} · ${employer.posting_count}`)));
+        demandSection.append(employerPills);
+      }
+      if (demandSection.childNodes.length) body.append(demandSection);
+      const skillSection = section("Commonly requested skills", "Share of matching postings");
+      const pills = element("div", "pills");
+      (brief.top_skills || []).forEach((skill) => {
+        const pill = element("div", "skill-pill");
+        pill.append(element("span", "", skill.skill), element("strong", "", `${skill.posting_count} · ${Math.round(skill.share * 100)}%`));
+        pills.append(pill);
+      });
+      if (!brief.top_skills?.length) pills.append(element("span", "micro", "No recurring skills were identified in this sample."));
+      skillSection.append(pills);
+      body.append(skillSection);
+      const insightSection = section("Notable findings", "Confidence reflects distinct supporting postings");
+      insightSection.append(element("p", "confidence-note", "High: 20 or more; Medium: 8-19; Low: 1-7 supporting postings. This is evidence volume, not a probability."));
+      (brief.insights || []).forEach((insight) => {
+        const row = element("div", "insight");
+        const copy = element("div");
+        const title = element("div", "insight-title", insight.label);
+        const meta = element("div", "insight-meta");
+        meta.append(
+          element("span", "confidence-badge", `Confidence: ${insight.confidence}`),
+          element("span", "micro", `${insight.supporting_postings} supporting postings`)
+        );
+        copy.append(title, element("div", "insight-finding", insight.finding), meta);
+        const source = element("button", "evidence-button", `View ${insight.supporting_postings} sources`);
+        source.type = "button";
+        source.addEventListener("click", () => showEvidence(insight.evidence_posting_ids || []));
+        row.append(copy, source);
+        insightSection.append(row);
+      });
+      if (brief.insights?.length) body.append(insightSection);
+      const sourceSection = section("Source postings", `${(brief.evidence || []).length} postings`);
+      const sourceButton = element("button", "evidence-button", `View all ${(brief.evidence || []).length} postings`);
+      sourceButton.type = "button";
+      sourceButton.disabled = !brief.evidence?.length;
+      sourceButton.addEventListener("click", () => showEvidence((brief.evidence || []).map((posting) => posting.id)));
+      sourceSection.append(sourceButton);
+      const drawer = element("div", "evidence-drawer");
+      drawer.id = "evidence-drawer";
+      sourceSection.append(drawer);
+      body.append(sourceSection);
+      const notes = brief.run_notes || {};
+      const notesSection = section("Search notes", `${notes.postings_analyzed || 0} postings reviewed`);
+      if (notes.initial_request) notesSection.append(noteGroup("Request", [notes.initial_request]));
+      if (notes.questions_asked?.length) notesSection.append(noteGroup("Questions asked", notes.questions_asked));
+      const answers = Object.entries(notes.answers_given || {}).map(([question, answer]) => `${question}: ${answer}`);
+      if (answers.length) notesSection.append(noteGroup("Answers given", answers));
+      if (notes.assumptions?.length) notesSection.append(noteGroup("Assumptions", notes.assumptions));
+      if (notes.limitations?.length) notesSection.append(noteGroup("Coverage and limitations", notes.limitations));
+      if (notes.extraction_warnings?.length) notesSection.append(noteGroup("Warnings", notes.extraction_warnings));
+      if (notes.provider || notes.fx_source) {
+        const sourceInfo = [notes.provider, notes.fx_source].filter(Boolean);
+        notesSection.append(noteGroup("Sources and currency", sourceInfo));
+      }
+      if (notes.provider_totals && Object.keys(notes.provider_totals).length) {
+        const counts = Object.entries(notes.provider_totals).map(([name, count]) => `${name}: ${count}`).join(" · ");
+        notesSection.append(noteGroup("Source totals", [counts]));
+      }
+      body.append(notesSection);
+      container.append(header, metrics, body);
+    }
+    function section(title, note) {
+      const result = element("div", "brief-section");
+      const heading = element("div", "brief-section-title");
+      heading.append(element("h3", "", title), element("span", "micro", note));
+      result.append(heading);
+      return result;
+    }
+    function recommendationItem(label, value) {
+      const item = element("div", "recommendation-item");
+      item.append(element("div", "recommendation-label", label), element("div", "recommendation-value", value));
+      return item;
+    }
+    function noteGroup(title, values) {
+      const group = element("div", "notes-group");
+      group.append(element("h4", "", title));
+      const list = element("ul");
+      values.forEach((value) => list.append(element("li", "", value)));
+      group.append(list);
+      return group;
+    }
+    function showEvidence(ids) {
+      const drawer = $("#evidence-drawer");
+      drawer.replaceChildren();
+      const wanted = new Set(ids);
+      const matches = (briefData?.evidence || []).filter((posting) => wanted.has(posting.id));
+      if (!matches.length) drawer.append(element("div", "micro", "No source URLs were attached to this finding."));
+      matches.forEach((posting) => {
+        const row = element("div", "evidence-row");
+        const link = element("a", "", `${posting.title}${posting.company ? ` · ${posting.company}` : ""}`);
+        link.href = posting.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.append(link, element("span", "", `${posting.location || "Location not provided"} · ${posting.source} · ${posting.id}`));
+        drawer.append(row);
+      });
+      drawer.classList.add("visible");
+      drawer.scrollIntoView({behavior: "smooth", block: "nearest"});
+    }
+    function downloadBrief(kind, brief) {
+      const filename = `${brief.role.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${brief.location.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-market-brief`;
+      let content;
+      let mime;
+      if (kind === "json") {
+        content = JSON.stringify(brief, null, 2);
+        mime = "application/json";
+      } else {
+        const recommendation = brief.recommendations || {};
+        const notes = brief.run_notes || {};
+        const lines = [
+          `# Talent Market Brief: ${brief.role} in ${brief.location}`,
+          "",
+          `Generated: ${brief.generated_at}`,
+          "",
+          `## Summary`,
+          brief.summary,
+          "",
+          `## Market snapshot`,
+          `- Postings in sample: ${brief.observed_postings}`,
+          `- Median annual salary: ${brief.salary.median == null ? "Not available" : money(brief.salary.median, brief.salary.currency)}`,
+          `- Middle 50% salary range: ${brief.salary.q1 == null ? "Not available" : `${money(brief.salary.q1, brief.salary.currency)}–${money(brief.salary.q3, brief.salary.currency)}`}`,
+          `- Salary disclosure rate: ${brief.salary.disclosed_postings} of ${brief.observed_postings} postings (${(brief.salary.disclosure_rate * 100).toFixed(1)}%); ${brief.salary.disclosure_count} usable for calculations`,
+          `- Salary evidence: ${brief.salary.evidence_posting_ids.join(", ") || "Not available"}`,
+          "",
+          `## Recent activity`,
+          `- ${brief.demand.recent_postings} of ${brief.demand.dated_postings} dated postings were listed in the last ${brief.demand.recency_window_days} days.`,
+          `- Employers with the most postings: ${brief.demand.top_employers.map((employer) => `${employer.employer} (${employer.posting_count})`).join(", ") || "Not available"}`,
+          "",
+          `## Hiring outlook`,
+          `- ${brief.hiring_outlook}: ${brief.hiring_outlook_reason} [${(brief.hiring_outlook_evidence_posting_ids || []).join(", ")}]`,
+          "",
+          `## Recommendation`,
+          `- Suggested job title: ${recommendation.suggested_job_title || brief.role}`,
+          `- Salary band: ${recommendation.salary_band || "Insufficient evidence"} [${(recommendation.salary_band_evidence_posting_ids || []).join(", ")}]`,
+          `- Skills to highlight: ${(recommendation.skills_to_highlight || []).join(", ") || "None identified"} [${(recommendation.skills_evidence_posting_ids || []).join(", ")}]`,
+          "",
+          `## Commonly requested skills`,
+          ...(brief.top_skills.length ? brief.top_skills.map((skill) => `- ${skill.skill}: ${skill.posting_count} postings (${Math.round(skill.share * 100)}%) [${skill.evidence_posting_ids.join(", ")}]`) : ["- No recurring skills were identified in this sample."]),
+          "",
+          `## Findings`,
+          `Confidence thresholds: High >=20, Medium 8-19, Low 1-7 distinct supporting postings.`,
+          ...(brief.insights.length ? brief.insights.map((insight) => `- **${insight.label}** — ${insight.finding} (Confidence: ${insight.confidence}; ${insight.supporting_postings} supporting postings) [${insight.evidence_posting_ids.join(", ")}]`) : ["- No additional findings for this sample."]),
+          "",
+          `## Source postings`,
+          ...(brief.evidence.length ? brief.evidence.map((posting) => `- [${posting.title}${posting.company ? ` — ${posting.company}` : ""}](${posting.url}) (${posting.id})`) : ["- No postings matched this search."]),
+          "",
+          `## Method and coverage`,
+          `Initial request: ${notes.initial_request || "Not recorded"}`,
+          `Sources: ${notes.provider || "Not recorded"}.`,
+          `Questions asked: ${(notes.questions_asked || []).join(" | ") || "None"}`,
+          `Answers given: ${Object.entries(notes.answers_given || {}).map(([question, answer]) => `${question}: ${answer}`).join(" | ") || "None"}`,
+          `Assumptions: ${(notes.assumptions || []).join(" | ") || "None recorded"}`,
+          `Source totals: ${Object.entries(notes.provider_totals || {}).map(([name, count]) => `${name}: ${count}`).join(", ") || "Not available"}`,
+          `FX source: ${notes.fx_source || "Not recorded"}`,
+          ...(notes.limitations?.length ? notes.limitations.map((item) => `- ${item}`) : ["- No coverage limitations recorded."]),
+          ...(notes.extraction_warnings?.length ? notes.extraction_warnings.map((item) => `- Warning: ${item}`) : []),
+          ""
+        ];
+        content = lines.join("\n");
+        mime = "text/markdown";
+      }
+      const blob = new Blob([content], {type: `${mime};charset=utf-8`});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${filename}.${kind}`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+    async function resumeRun(payload) {
+      const buttons = $("#pause-card").querySelectorAll("button");
+      buttons.forEach((button) => button.disabled = true);
+      setStatus("Running", "Updating your search", "Your changes have been recorded.");
+      try {
+        const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}/resume`, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || body.error || "Could not resume run.");
+        $("#pause-card").classList.remove("visible");
+        if (body.status === "completed") {
+          polling = false;
+          await fetchEvents();
+          setStatus("Completed", "Your market brief is ready", `${body.brief.observed_postings} matching postings.`);
+          setProgress(100);
+          briefData = body.brief;
+          renderBrief(briefData);
+        } else {
+          polling = true;
+          poll();
+        }
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+    $("#request-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("#start-button").disabled = true;
+      resetWorkspace();
+      setStatus("Running", "Preparing your search", "You’ll be asked to review the search details before results are collected.");
+      const payload = {
+        role: $("#role").value.trim(),
+        location: $("#location").value.trim(),
+        seniority: $("#seniority").value || null,
+        work_mode: $("#work-mode").value || null,
+        currency: $("#currency").value,
+        user_id: userId,
+        target_postings: Number($("#target").value)
+      };
+      try {
+        const response = await fetch("/api/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+        const run = await response.json();
+        if (!response.ok) throw new Error(run.detail || run.error || "Could not start run.");
+        threadId = run.thread_id;
+        if (run.status === "paused") {
+          await fetchEvents();
+          const needsClarification = run.pause?.kind === "clarification";
+          setStatus("Paused", needsClarification ? "A little more information is needed" : "Review the search details", needsClarification ? "Adjust the role or location if needed." : "Confirm the role, location, and search terms before continuing.");
+          renderPause(run.pause);
+        } else if (run.status === "completed") {
+          await fetchEvents();
+          setStatus("Completed", "Your market brief is ready", `${run.brief.observed_postings} matching postings.`);
+          setProgress(100);
+          briefData = run.brief;
+          renderBrief(briefData);
+        } else if (run.status === "failed") {
+          throw new Error(run.error || "The run failed.");
+        } else {
+          polling = true;
+          poll();
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        $("#start-button").disabled = false;
+      }
+    });
+    $("#work-mode").addEventListener("change", updateCoverageNotice);
+    updateCoverageNotice();
+  </script>
+</body>
+</html>
