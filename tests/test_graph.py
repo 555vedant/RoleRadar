@@ -60,6 +60,21 @@ def test_clear_request_skips_clarification_and_completes_after_plan_approval(mon
     assert result["thread_id"] == thread_id
 
 
+@pytest.mark.parametrize("location", ["United States", "USA"])
+def test_country_wide_us_location_uses_existing_scope_selector_without_clarification(
+    location, monkeypatch
+):
+    _thread_id, config, result, _calls = _approved_empty_run(
+        "Data Analyst", location, monkeypatch
+    )
+
+    assert _pause_value(result)["kind"] == "plan_approval"
+    result = graph.invoke(Command(resume={"approved": True}), config=config)
+
+    assert result["brief"]["location"] == location
+    assert result["brief"]["run_notes"]["questions_asked"] == []
+
+
 def test_ambiguous_request_clarifies_then_requires_plan_approval(monkeypatch):
     calls = []
 

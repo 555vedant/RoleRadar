@@ -101,8 +101,6 @@ def _is_ambiguous(role: str, location: str) -> bool:
         "florida",
         "new york state",
         "texas",
-        "united states",
-        "usa",
     }
     return role.strip().casefold() in generic_roles or location.strip().casefold() in broad_locations
 
@@ -192,8 +190,6 @@ def clarify_request(state: ScoutState) -> dict[str, Any]:
         "florida",
         "new york state",
         "texas",
-        "united states",
-        "usa",
     }:
         questions.append(
             f"Should I search all of {state['location']} or a specific city/metro?"

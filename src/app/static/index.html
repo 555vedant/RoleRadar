@@ -1,791 +1,548 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Joveo | Talent Market Scout</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20302d;
-      --muted: #65756f;
-      --line: #e1e8e4;
-      --canvas: #f5f7f6;
-      --card: #ffffff;
-      --navy: #18352e;
-      --blue: #19745d;
-      --amber: #9a6b22;
-      --red: #a63e43;
-      --shadow: 0 2px 8px rgba(28, 47, 40, .045);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); }
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-    .topbar { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(24px, calc((100vw - 1200px) / 2)); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0; font-weight: 700; }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: var(--navy); color: #fff; font-size: 15px; }
-    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .04em; }
-    .top-right { color: var(--muted); font-size: 12px; }
-    .coverage-notice { padding: 10px 24px; border-bottom: 1px solid #dce8e2; background: #edf5f1; color: #35584a; text-align: center; font-size: 12px; line-height: 1.45; }
-    main { max-width: 1248px; margin: auto; padding: 38px 28px 64px; }
-    .hero { display: block; margin-bottom: 25px; }
-    .eyebrow { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; text-transform: none; }
-    h1 { margin: 0 0 8px; font-size: clamp(30px, 3.2vw, 38px); line-height: 1.2; letter-spacing: -.035em; font-weight: 650; }
-    .intro { max-width: 670px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .layout { display: grid; grid-template-columns: minmax(280px, 330px) minmax(0, 1fr); align-items: start; gap: 22px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-    .form-card { padding: 23px; position: static; }
-    .card-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .card-title h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-    label { display: block; margin: 15px 0 6px; color: #40514b; font-size: 13px; font-weight: 550; letter-spacing: 0; text-transform: none; }
-    input, select { width: 100%; border: 1px solid #d7e0dc; border-radius: 6px; background: #fff; color: var(--ink); outline: none; padding: 11px 12px; font-size: 14px; }
-    input:focus, select:focus { border-color: #5c9b82; box-shadow: 0 0 0 3px rgba(25,116,93,.1); }
-    .two-col, .optional-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .optional-filters { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 13px; }
-    .optional-filters summary { color: var(--muted); cursor: pointer; font-size: 13px; }
-    .optional-filters[open] summary { margin-bottom: 10px; }
-    .primary { width: 100%; border: 0; border-radius: 6px; background: var(--blue); color: #fff; box-shadow: none; padding: 12px 15px; margin-top: 19px; font-size: 14px; font-weight: 600; }
-    .primary:hover { background: #125e4c; }
-    .primary:disabled { opacity: .6; cursor: wait; }
-    .form-foot { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .workspace { min-width: 0; }
-    .status-strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 16px; min-height: 0; padding: 18px 20px; }
-    .status-left { display: flex; align-items: flex-start; }
-    .status-copy strong, .status-copy span { display: block; }
-    .status-copy strong { font-size: 15px; font-weight: 650; }
-    .status-copy span { margin-top: 5px; color: var(--muted); font-size: 13px; }
-    .status-chip { align-self: start; border-radius: 999px; background: #f0f3f1; color: #53625c; padding: 6px 9px; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
-    .status-chip.running { background: #eaf3ef; color: #17684f; }
-    .status-chip.completed { background: #eaf3ef; color: #17684f; }
-    .status-chip.paused { background: #f8f1e4; color: #805c1e; }
-    .progress-track { grid-column: 1 / -1; height: 4px; background: #edf1ef; border-radius: 4px; margin-top: 16px; overflow: hidden; }
-    .progress-bar { height: 100%; width: 0; background: var(--blue); transition: width .25s ease; }
-    .empty-state { margin-top: 14px; padding: 24px; color: var(--muted); }
-    .empty-state h2 { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 600; }
-    .empty-state p { margin: 0; font-size: 13px; line-height: 1.55; }
-    .subsection-title { margin: 16px 0 9px; color: #40514b; font-size: 13px; font-weight: 600; }
-    .pause-card { display: none; margin-top: 14px; padding: 21px; border-color: #e6dfce; background: #fff; }
-    .pause-card.visible { display: block; }
-    .pause-head { display: flex; align-items: center; gap: 0; margin-bottom: 6px; }
-    .pause-head h2 { margin: 0; font-size: 17px; font-weight: 650; }
-    .pause-head .pause-symbol { display: none; }
-    .pause-description { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
-    .question { padding: 7px 0 1px; color: #40514b; font-size: 13px; }
-    .pause-actions { display: flex; gap: 9px; margin-top: 17px; }
-    .pause-actions button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 600; }
-    .approve { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .approve:hover { background: #125e4c; }
-    .secondary { background: #fff; color: #46564f; font-size: 13px; }
-    .brief { display: none; margin-top: 14px; overflow: hidden; }
-    .brief.visible { display: block; }
-    .brief-top { padding: 22px 24px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
-    .brief-top .eyebrow { color: var(--muted); }
-    .brief-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brief-top h2 { margin: 8px 0 6px; font-size: 24px; line-height: 1.25; letter-spacing: -.025em; font-weight: 650; }
-    .brief-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .export-actions { display: flex; gap: 8px; }
-    .export-actions button { border: 1px solid #d7e0dc; border-radius: 6px; background: #fff; color: #40514b; padding: 8px 10px; font-size: 12px; font-weight: 550; }
-    .export-actions button:hover { background: #f4f7f5; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-bottom: 1px solid var(--line); }
-    .metric { padding: 16px 19px; border-right: 1px solid var(--line); }
-    .metric:last-child { border-right: 0; }
-    .metric-label { color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 550; }
-    .metric-value { margin-top: 5px; font-size: 20px; font-weight: 650; }
-    .metric-note { color: var(--muted); font-size: 12px; line-height: 1.4; }
-    .brief-body { padding: 21px 24px 24px; }
-    .brief-section { margin-top: 23px; }
-    .brief-section:first-child { margin-top: 0; }
-    .brief-section-title { margin-bottom: 11px; align-items: baseline; }
-    .brief-section-title { display: flex; justify-content: space-between; }
-    .brief-section-title h3 { margin: 0; font-size: 15px; font-weight: 650; }
-    .micro { color: var(--muted); font-size: 12px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-pill { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #f7f9f8; border-radius: 6px; padding: 8px 10px; color: #33433d; font-size: 13px; }
-    .skill-pill strong { color: var(--blue); font-size: 12px; font-weight: 600; }
-    .insight { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 13px 0; }
-    .insight + .insight { border-top: 1px solid var(--line); }
-    .insight-title { font-size: 14px; font-weight: 600; }
-    .insight-finding { color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .insight-meta { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
-    .confidence-badge { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: #46564f; background: #f7f9f8; font-size: 11px; font-weight: 600; }
-    .confidence-note { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
-    .outlook-panel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: #f7f9f8; }
-    .outlook-panel strong { font-size: 15px; }
-    .outlook-panel p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .outlook-label, .recommendation-label { color: var(--muted); font-size: 12px; font-weight: 550; }
-    .recommendation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .recommendation-item { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-    .recommendation-value { margin-top: 6px; color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 550; overflow-wrap: anywhere; }
-    .notes-group { margin-top: 13px; }
-    .notes-group:first-child { margin-top: 0; }
-    .notes-group h4 { margin: 0 0 6px; color: #40514b; font-size: 12px; font-weight: 650; }
-    .notes-group p, .notes-group li { color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .notes-group p { margin: 3px 0; }
-    .notes-group ul { margin: 0; padding-left: 17px; }
-    .evidence-button { align-self: center; border: 0; background: transparent; padding: 5px 0; color: var(--blue); font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .limitations { padding: 0; margin: 0; list-style: none; }
-    .limitations li { position: relative; padding: 5px 0 5px 15px; color: #53625c; font-size: 12px; line-height: 1.5; }
-    .limitations li::before { content: "•"; position: absolute; left: 2px; color: var(--amber); }
-    .evidence-drawer { display: none; margin-top: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: #fafcfb; max-height: 320px; overflow-y: auto; }
-    .evidence-drawer.visible { display: block; }
-    .evidence-row { padding: 8px 0; border-bottom: 1px solid var(--line); }
-    .evidence-row:last-child { border-bottom: 0; }
-    .evidence-row a { color: var(--blue); font-size: 13px; font-weight: 600; text-decoration: none; }
-    .evidence-row a:hover { text-decoration: underline; }
-    .evidence-row span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .evidence-button:disabled { color: #8a9690; cursor: default; }
-    .error-card { display: none; margin-top: 14px; padding: 15px 18px; color: var(--red); background: #fff7f7; border-color: #efdada; font-size: 13px; line-height: 1.5; }
-    .error-card.visible { display: block; }
-    .method-notes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 13px; }
-    .method-notes summary { cursor: pointer; color: #40514b; font-size: 13px; font-weight: 550; }
-    .method-notes ul { margin-top: 10px; }
-    .footnote { color: var(--muted); font-size: 12px; margin-top: 22px; }
-    @media (max-width: 850px) {
-      .layout { grid-template-columns: 1fr; }
-      .form-card { position: static; }
-    }
-    @media (max-width: 620px) {
-      .topbar { height: 60px; padding: 0 16px; }
-      .top-right { display: none; }
-      .coverage-notice { padding: 9px 14px; text-align: left; }
-      main { padding: 27px 15px 42px; }
-      .hero { margin-bottom: 18px; }
-      .layout { gap: 14px; }
-      .form-card, .brief-body, .brief-top { padding-left: 17px; padding-right: 17px; }
-      .metrics { grid-template-columns: 1fr; }
-      .metric { border-right: 0; border-bottom: 1px solid var(--line); }
-      .metric:last-child { border-bottom: 0; }
-      .brief-topline { align-items: flex-start; flex-direction: column; }
-      .pause-actions { flex-wrap: wrap; }
-      .recommendation-grid { grid-template-columns: 1fr; }
-      .outlook-panel { grid-template-columns: 1fr auto; }
-      .outlook-label { grid-column: 1 / -1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">J</div><div>Joveo <small>Talent market research</small></div></div>
-    <div class="top-right">Hiring market overview</div>
-  </header>
-  <div id="coverage-notice" class="coverage-notice" role="status" aria-live="polite">Coverage: Jooble for U.S. regional listings; Himalayas for remote listings worldwide.</div>
-  <main>
-    <section class="hero">
-      <div class="eyebrow">Talent Market Scout</div>
-      <h1>Understand the hiring market.</h1>
-      <p class="intro">Review current job postings, salary ranges, and commonly requested skills for a role and location.</p>
-    </section>
-    <div class="layout">
-      <aside class="card form-card">
-        <div class="card-title"><h2>Search criteria</h2></div>
-        <form id="request-form">
-          <label for="role">Job title</label>
-          <input id="role" required placeholder="e.g. Data Analyst">
-          <label for="location">Location</label>
-          <input id="location" required placeholder="e.g. Bangalore or Texas">
-          <label for="work-mode">Work arrangement</label>
-          <select id="work-mode">
-            <option value="">Any arrangement</option>
-            <option value="On-site">On-site (U.S. only)</option>
-            <option value="Remote">Remote (worldwide)</option>
-            <option value="Hybrid">Hybrid (U.S. listings marked hybrid)</option>
-          </select>
-          <details class="optional-filters">
-            <summary>Optional filters</summary>
-            <label for="seniority">Seniority</label>
-            <select id="seniority"><option value="">Any level</option><option>Entry level</option><option>Mid level</option><option>Senior</option><option>Lead / Principal</option></select>
-            <div class="optional-grid">
-              <div><label for="currency">Salary currency</label><select id="currency"><option>USD</option><option>INR</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select></div>
-              <div><label for="target">Maximum postings</label><select id="target"><option value="1">1</option><option value="50">50</option><option value="100" selected>100</option><option value="200">200</option><option value="500">500</option></select></div>
-            </div>
-          </details>
-          <button class="primary" id="start-button" type="submit">Start search</button>
-          <div class="form-foot">You’ll review the search details before postings are collected.</div>
-        </form>
-      </aside>
-      <section class="workspace">
-        <div class="card status-strip" aria-live="polite">
-          <div class="status-left">
-            <div class="status-copy"><strong id="status-title">Ready to search</strong><span id="status-subtitle">Enter a job title and location to begin.</span></div>
-          </div>
-          <span id="status-chip" class="status-chip">Ready</span>
-          <div id="progress-track" class="progress-track" role="progressbar" aria-label="Search progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="progress-bar" class="progress-bar"></div></div>
-        </div>
-        <div id="empty-state" class="card empty-state">
-          <h2>Your market brief will appear here</h2>
-          <p>Start a search, review its scope, and continue to the results.</p>
-        </div>
-        <section id="pause-card" class="card pause-card" aria-live="polite"></section>
-        <section id="error-card" class="card error-card" role="alert"></section>
-        <section id="brief" class="card brief"></section>
-      </section>
-    </div>
-    <div class="footnote">Results reflect the postings available from the selected sources at the time of the search.</div>
-  </main>
-  <script>
-    const $ = (selector) => document.querySelector(selector);
-    const userIdKey = "joveo-scout-user-id";
-    let userId = localStorage.getItem(userIdKey);
-    if (!userId) {
-      userId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
-      localStorage.setItem(userIdKey, userId);
-    }
-    let threadId = null;
-    let lastEvent = 0;
-    let briefData = null;
-    let polling = false;
-    const progressByNode = {
-      intake: 8,
-      clarify_request: 16,
-      draft_search_plan: 25,
-      approve_search_plan: 35,
-      fetch_postings: 58,
-      broaden_search: 58,
-      start_analysis: 72,
-      dispatch_analysis: 76,
-      extract_batch: 84,
-      reduce_analysis: 94,
-      compose_brief: 100
-    };
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoleRadar | Talent Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+document.addEventListener('alpine:init',()=>{Alpine.data('app',appData)});
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<style>
+:root{--sky50:#f0f9ff;--sky100:#e0f2fe;--sky200:#bae6fd;--sky300:#7dd3fc;--line:#b6d8ee;--acc:#0369a1;--acc2:#075985;--ink:#0b2a3f;--mut:#4d6b82;--red:#b91c1c;--ok:#047857;--warn:#a16207}
+*{box-sizing:border-box}
+[x-cloak]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#d4ecfb 0%,#e6f4fd 50%,#d9eefb 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 320px at 12% 18%,rgba(125,211,252,.55),transparent 70%),radial-gradient(620px 380px at 88% 8%,rgba(56,189,248,.28),transparent 70%),radial-gradient(520px 360px at 60% 92%,rgba(186,230,253,.7),transparent 70%);background-repeat:no-repeat;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:6% 4%,-5% 8%,-4% -6%}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.sm{font-size:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-    function safeText(value) { return value == null ? "" : String(value); }
-    function element(tag, className, text) {
-      const el = document.createElement(tag);
-      if (className) el.className = className;
-      if (text !== undefined) el.textContent = text;
-      return el;
+/* header */
+.hdr{position:sticky;top:0;z-index:30;background:rgba(240,249,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ticker{overflow:hidden;background:#fef2f2;border-bottom:1px solid #fecaca;height:30px;display:flex;align-items:center}
+.track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span{color:var(--red);font-weight:600;font-size:12.5px;white-space:nowrap;padding-right:96px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tools{display:flex;align-items:center;gap:10px}
+
+/* wordmark */
+.brand{position:relative;display:flex;align-items:center;gap:9px;padding-bottom:4px;font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.word{display:inline-flex}
+.b1{color:var(--ink)}
+.b2{background:linear-gradient(100deg,#0369a1 0%,#38bdf8 38%,#0369a1 76%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sheen 5s linear infinite}
+@keyframes sheen{to{background-position:-240% 0}}
+.brand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent) no-repeat;background-size:38% 100%;animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{from{background-position:-70% 0}to{background-position:170% 0}}
+.brand-tag{align-self:center;border:1px solid var(--acc);border-radius:3px;padding:0 5px;color:var(--acc2);font-size:10px;font-weight:700;letter-spacing:.08em;line-height:16px}
+
+/* status indicator */
+.status{position:relative;display:inline-flex;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:12px;line-height:1}
+.status-k{padding:8px 10px;background:var(--sky50);border-right:1px solid var(--line);color:var(--mut);font-weight:500}
+.status-v{min-width:92px;padding:8px 12px;font-weight:600;color:var(--mut);transition:color .2s}
+.status.running .status-v{color:var(--acc2)}
+.status.running::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:36%;background:var(--acc);animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+.status.completed .status-v{color:var(--ok)}
+.status.paused{border-color:#e9d58a}.status.paused .status-k{background:#fffbea;border-color:#e9d58a}.status.paused .status-v{color:var(--warn)}
+.status.failed{border-color:#f1b5b5}.status.failed .status-k{background:#fff5f5;border-color:#f1b5b5}.status.failed .status-v{color:var(--red)}
+
+/* primitives */
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(3,105,161,.06);transition:box-shadow .2s,transform .2s,border-color .2s}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(3,105,161,.45);border-color:var(--sky300)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;transition:background .18s,border-color .18s,transform .12s,box-shadow .18s}
+.btn:hover:not(:disabled){background:var(--sky50);border-color:var(--sky300)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-p:hover:not(:disabled){background:var(--acc2);border-color:var(--acc2);box-shadow:0 6px 16px -8px rgba(3,105,161,.7)}
+.btn-s{height:32px;padding:0 12px;font-size:12px}
+.inp{width:100%;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;outline:none;transition:border-color .18s,box-shadow .18s}
+.inp:hover{border-color:var(--sky300)}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(2,132,199,.18)}
+.lbl{display:block;margin:0 0 5px;font-size:12px;font-weight:600;color:var(--mut)}
+.link{border:0;background:none;padding:0;color:var(--acc);font-weight:600;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.link:hover{color:var(--acc2)}.link:disabled{opacity:.4;cursor:default;text-decoration:none}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-weight:500}
+.pill{border:1px solid var(--line);background:var(--sky50);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500;transition:all .18s}
+.pill:hover{background:var(--sky100);border-color:var(--acc);color:var(--acc2)}
+
+/* motion */
+.rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.grow{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*60ms + .15s)}
+@keyframes grow{from{transform:scaleX(0)}}
+.shim{position:relative;overflow:hidden}
+.shim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shim 1.3s linear infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.skel{height:96px;border-radius:8px;background:linear-gradient(90deg,#d9edf9,#eaf6fd,#d9edf9);background-size:200% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* hero radar backdrop */
+.hero{position:relative;min-height:112px}
+.hero>*{position:relative;z-index:1}
+.radar{position:absolute!important;z-index:0!important;right:-10px;top:-46px;width:290px;height:290px;border-radius:50%;pointer-events:none;opacity:.7;background:repeating-radial-gradient(circle,transparent 0 35px,rgba(3,105,161,.18) 35px 36px);-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(2,132,199,.5),rgba(2,132,199,0) 75deg,transparent 360deg);animation:spin 6s linear infinite}
+.radar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,105,161,.2),rgba(3,105,161,.2)) center/1px 100% no-repeat,linear-gradient(rgba(3,105,161,.2),rgba(3,105,161,.2)) center/100% 1px no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* layout */
+main.wrap{padding-top:36px;padding-bottom:80px}
+h1{margin:0 0 6px;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.lead{margin:0;max-width:56ch;color:var(--mut)}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srow .grow1{flex:1 1 260px}.srow .sel{flex:0 0 190px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.steps{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:4px}
+.step{display:flex;align-items:center;gap:8px;flex:1 0 auto;font-size:12px;font-weight:600;color:var(--mut)}
+.step:last-child{flex:0 0 auto}
+.step b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:10px;transition:all .3s}
+.step.done{color:var(--ink)}.step.done b{background:var(--acc);border-color:var(--acc);color:#fff}
+.step.cur{color:var(--acc2)}.step.cur b{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 4px rgba(2,132,199,.15)}
+.step i{flex:1;height:1px;min-width:14px;background:var(--line)}
+.prog{height:4px;border-radius:4px;background:var(--sky200);overflow:hidden;margin-top:12px}
+.prog>div{height:100%;background:var(--acc);transition:width .5s ease}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-top:14px}
+.tab{border:0;background:none;padding:9px 2px;margin-right:22px;border-bottom:2px solid transparent;font-weight:600;color:var(--mut);transition:color .18s,border-color .18s}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--acc2);border-color:var(--acc)}
+.kpi .v{margin-top:6px;font-size:24px;font-weight:500;line-height:1.25}
+.kpi .v.s{font-size:18px;padding-top:4px}
+.rail{position:relative;height:10px;border-radius:5px;background:var(--sky100)}
+.rail .rng{position:absolute;top:0;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sky300),var(--acc))}
+.rail .med{position:absolute;top:-4px;width:2px;height:18px;background:var(--acc2)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 78px;align-items:center;gap:12px;width:100%;padding:9px 6px;border:0;border-bottom:1px solid #e1eff9;background:none;text-align:left;border-radius:4px;transition:background .18s}
+.row:hover{background:var(--sky50)}.row:last-child{border-bottom:0}
+.meter{height:6px;border-radius:3px;background:var(--sky100);overflow:hidden}
+.meter>div{height:100%;border-radius:3px;background:var(--acc)}
+.num{text-align:right;font-size:12px;color:var(--mut)}
+.find{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #e1eff9}
+.find:first-of-type{border-top:0}
+.note{border-color:#e9d58a;background:#fffbea}
+.err{border-color:#f1b5b5;background:#fff5f5;color:var(--red);padding:14px 16px;margin-top:16px}
+pre.code{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.65}
+.evrow{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #e1eff9}
+.evrow:last-child{border-bottom:0}
+.evrow a{color:var(--acc);font-weight:600;text-decoration:none}.evrow a:hover{text-decoration:underline}
+
+/* drawers */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(7,40,62,.38);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;z-index:41;height:100%;width:min(420px,100%);background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}
+.drawer.open{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow-y:auto}
+.dlink{display:block;padding:14px 16px;border-bottom:1px solid #e1eff9;color:inherit;text-decoration:none;transition:background .18s}
+.dlink:hover{background:var(--sky50)}
+
+@media(max-width:700px){.radar{display:none}}
+@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:23px}.srow .sel{flex:1 1 100%}.row{grid-template-columns:1fr 70px}.row .meter{display:none}.status-k{display:none}.status-v{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.track{transform:none}}
+</style>
+</head>
+<body x-data="app" @keydown.escape.window="closeAll()">
+
+<header class="hdr">
+  <div class="ticker" role="note" aria-label="Coverage notice">
+    <div class="track">
+      <span>Notice: Only U.S. locations are supported for now. Searches outside the United States are not available.</span>
+      <span>Notice: Only U.S. locations are supported for now. Searches outside the United States are not available.</span>
+      <span aria-hidden="true">Notice: Only U.S. locations are supported for now. Searches outside the United States are not available.</span>
+      <span aria-hidden="true">Notice: Only U.S. locations are supported for now. Searches outside the United States are not available.</span>
+    </div>
+  </div>
+  <div class="wrap bar">
+    <div class="brand" aria-label="RoleRadar"><span class="word"><span class="b1">Role</span><span class="b2">Radar</span></span></div>
+    <div class="tools">
+      <div class="status" :class="status" role="status" aria-live="polite"><span class="status-k">Status</span><span class="status-v" x-text="chip"></span></div>
+      <button type="button" class="btn btn-s" @click="openPrefs()">Preferences</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="rise">
+    <div class="hero">
+      <div class="radar" aria-hidden="true"></div>
+      <h1>Talent market intelligence</h1>
+      <p class="lead">Salary ranges, hiring demand and in-demand skills drawn from live postings across the United States.</p>
+    </div>
+
+    <form class="card" style="margin-top:22px;padding:14px;position:relative;z-index:1" @submit.prevent="start()" novalidate>
+      <div class="srow">
+        <div class="grow1"><label class="lbl" for="f-role">Job title</label><input id="f-role" class="inp" x-model="q.role" placeholder="e.g. Data Analyst" autocomplete="off"></div>
+        <div class="sel"><label class="lbl" for="f-mode">Work arrangement</label>
+          <select id="f-mode" class="inp" x-model="q.mode"><option value="">Any arrangement</option><option value="On-site">On-site</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option></select></div>
+        <div class="sel" x-show="regional(q.mode)" x-cloak><label class="lbl" for="f-state">State (optional)</label>
+          <select id="f-state" class="inp" x-model="q.state"><option value="">All of the U.S.</option><template x-for="s in STATES" :key="s"><option :value="s" x-text="s"></option></template></select></div>
+        <div style="align-self:flex-end"><button type="submit" class="btn btn-p" :disabled="busy" x-text="busy ? 'Working…' : 'Run analysis'"></button></div>
+      </div>
+      <div class="srow" style="margin-top:12px">
+        <span class="sm mut">Examples</span>
+        <template x-for="s in samples" :key="s.label"><button type="button" class="pill" @click="useSample(s)" x-text="s.label"></button></template>
+      </div>
+    </form>
+
+    <div x-show="status!=='ready'" x-cloak style="margin-top:20px">
+      <div class="steps">
+        <template x-for="(s,i) in steps" :key="s">
+          <div class="step" :class="(i<stage||status==='completed') ? 'done' : (i===stage ? 'cur' : '')">
+            <b x-text="(i<stage||status==='completed') ? '✓' : i+1"></b><span x-text="s"></span><i x-show="i<steps.length-1"></i>
+          </div>
+        </template>
+      </div>
+      <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress"><div :class="status==='running' && 'shim'" :style="`width:${progress}%`"></div></div>
+      <div class="srow sm" style="justify-content:space-between;margin-top:8px"><b x-text="title"></b><span class="mut" x-text="sub"></span></div>
+    </div>
+  </section>
+
+  <div class="card err" x-show="error" x-cloak role="alert" x-text="error"></div>
+
+  <div x-show="status==='running' && !pause" x-cloak style="margin-top:28px" aria-hidden="true">
+    <div class="g4"><template x-for="n in 4" :key="n"><div class="skel"></div></template></div>
+    <div class="skel" style="margin-top:12px;height:150px"></div>
+  </div>
+
+  <!-- Human review -->
+  <template x-if="pause">
+    <section class="card rise" style="margin-top:28px;padding:22px;border-color:var(--acc)">
+      <h2 style="margin:0 0 4px;font-size:17px" x-text="pause.kind==='clarification' ? 'A quick clarification' : 'Review the search plan'"></h2>
+      <p class="mut" style="margin:0 0 16px" x-text="pause.kind==='clarification' ? 'Confirm the details below to continue.' : 'No postings are collected until you approve the plan.'"></p>
+
+      <template x-if="pause.kind==='clarification'">
+        <div>
+          <ul class="mut" style="margin:0 0 14px;padding-left:18px"><template x-for="qq in (pause.questions||[])" :key="qq"><li x-text="qq"></li></template></ul>
+          <div class="g4">
+            <div><label class="lbl">Job title</label><input class="inp" x-model="edit.role"></div>
+            <div x-show="regional(edit.mode)"><label class="lbl">State (optional)</label>
+              <select class="inp" x-model="edit.state"><option value="">All of the U.S.</option><template x-for="s in STATES" :key="s"><option :value="s" x-text="s"></option></template></select></div>
+          </div>
+          <p class="sm" style="color:var(--red)" x-show="planErr" x-text="planErr"></p>
+          <div style="margin-top:16px"><button type="button" class="btn btn-p" :disabled="busy" @click="resumeClarify()">Continue</button></div>
+        </div>
+      </template>
+
+      <template x-if="pause.kind==='plan_approval'">
+        <div>
+          <div class="g4">
+            <div><label class="lbl">Job title</label><input class="inp" x-model="edit.role"></div>
+            <div><label class="lbl">Work arrangement</label>
+              <select class="inp" x-model="edit.mode"><option value="">Any arrangement</option><option value="On-site">On-site</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option></select></div>
+            <div x-show="regional(edit.mode)"><label class="lbl">State (optional)</label>
+              <select class="inp" x-model="edit.state"><option value="">All of the U.S.</option><template x-for="s in STATES" :key="s"><option :value="s" x-text="s"></option></template></select></div>
+            <div><label class="lbl">Posting window</label>
+              <select class="inp" x-model="edit.days"><option value="">Any date</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option><option value="365">Last 365 days</option></select></div>
+            <div style="grid-column:span 2"><label class="lbl">Search terms (comma separated)</label><input class="inp" x-model="edit.variants"></div>
+            <div><label class="lbl">Maximum postings</label><input class="inp mono" type="number" min="1" max="500" step="1" x-model.number="edit.target"></div>
+          </div>
+          <p class="sm" style="color:var(--red)" x-show="planErr" x-text="planErr"></p>
+          <div class="srow" style="margin-top:16px">
+            <button type="button" class="btn btn-p" :disabled="busy" @click="approvePlan()">Approve and fetch</button>
+            <button type="button" class="btn" :disabled="busy" @click="resume({approved:false})">Cancel search</button>
+          </div>
+        </div>
+      </template>
+    </section>
+  </template>
+
+  <section x-show="status==='ready'||status==='cancelled'" x-cloak class="card rise" style="margin-top:28px;padding:48px 20px;text-align:center;border-style:dashed">
+    <h2 style="margin:0 0 4px;font-size:16px">No analysis yet</h2>
+    <p class="mut" style="margin:0 auto;max-width:44ch">Enter a job title above. You will approve the search plan before any postings are fetched.</p>
+  </section>
+
+  <!-- Results -->
+  <template x-if="brief">
+    <section style="margin-top:32px">
+      <div class="srow rise" style="justify-content:space-between;align-items:flex-start">
+        <div style="min-width:0;flex:1 1 360px">
+          <h2 style="margin:0 0 4px;font-size:22px;letter-spacing:-.01em" x-text="`${brief.role} in ${brief.location}`"></h2>
+          <p class="mut" style="margin:0;max-width:70ch" x-text="brief.summary"></p>
+        </div>
+        <div class="srow">
+          <button type="button" class="btn btn-s" @click="download('md')">Download Markdown</button>
+          <button type="button" class="btn btn-s" @click="download('json')">Download JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <template x-for="t in ['Dashboard','Markdown','JSON','Evidence']" :key="t"><button type="button" role="tab" class="tab" :class="tab===t && 'on'" :aria-selected="tab===t" @click="tab=t" x-text="t"></button></template>
+      </div>
+
+      <div x-show="tab==='Dashboard'" style="margin-top:18px">
+        <div class="g4">
+          <div class="card kpi lift rise" style="--i:0;padding:16px"><div class="sm mut" style="font-weight:600">Postings in sample</div><div class="v mono" x-text="Math.round(k.n)"></div><div class="sm mut mono" x-text="sourceSplit"></div></div>
+          <div class="card kpi lift rise" style="--i:1;padding:16px"><div class="sm mut" style="font-weight:600">Median annual pay</div><div class="v mono" x-text="brief.salary.median==null ? 'N/A' : money(k.med)"></div><div class="sm mut" x-text="`${brief.salary.disclosure_count||0} usable disclosures`"></div></div>
+          <div class="card kpi lift rise" style="--i:2;padding:16px"><div class="sm mut" style="font-weight:600">Middle 50% range</div><div class="v s mono" x-text="brief.salary.q1==null ? 'N/A' : `${money(brief.salary.q1)} to ${money(brief.salary.q3)}`"></div><div class="sm mut">Annualized</div></div>
+          <div class="card kpi lift rise" style="--i:3;padding:16px"><div class="sm mut" style="font-weight:600">Disclosure confidence</div><div class="v mono" x-text="(k.rate*100).toFixed(1)+'%'"></div><div class="sm mut" x-text="`${brief.salary.disclosed_postings||0} postings disclosed pay`"></div></div>
+        </div>
+
+        <div class="card rise" style="--i:4;margin-top:12px;padding:18px 20px" x-show="brief.salary.q1!=null">
+          <div class="srow sm" style="justify-content:space-between;margin-bottom:12px"><b>Compensation range</b><span class="mut mono" x-text="brief.salary.currency"></span></div>
+          <div class="rail"><div class="rng grow" :style="`left:${bar.l}%;width:${bar.w}%`"></div><div class="med" :style="`left:${bar.m}%`"></div></div>
+          <div class="srow sm mono mut" style="justify-content:space-between;margin-top:8px"><span x-text="money(brief.salary.q1)"></span><span x-text="'Median ' + money(brief.salary.median)"></span><span x-text="money(brief.salary.q3)"></span></div>
+        </div>
+
+        <div class="g2" style="margin-top:12px">
+          <div class="card rise" style="--i:5;padding:18px 20px">
+            <div class="sm mut" style="font-weight:600">Hiring outlook</div>
+            <div style="font-size:19px;font-weight:600;margin-top:4px" x-text="brief.hiring_outlook || 'Not available'"></div>
+            <p class="mut sm" style="margin:6px 0 10px" x-text="brief.hiring_outlook_reason || 'No outlook reason was provided.'"></p>
+            <button type="button" class="link" :disabled="!(brief.hiring_outlook_evidence_posting_ids||[]).length" @click="openIds(brief.hiring_outlook_evidence_posting_ids,'Hiring outlook')" x-text="`[Evidence: ${(brief.hiring_outlook_evidence_posting_ids||[]).length}]`"></button>
+          </div>
+          <div class="card rise" style="--i:6;padding:18px 20px">
+            <div class="sm mut" style="font-weight:600">Recommendation</div>
+            <div class="g4" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+              <div><div class="sm mut">Suggested title</div><div style="font-weight:600" x-text="rec.suggested_job_title || brief.role"></div></div>
+              <div><div class="sm mut">Salary band</div><div class="mono" style="font-weight:600" x-text="rec.salary_band || 'Insufficient evidence'"></div></div>
+              <div><div class="sm mut">Skills to highlight</div><div style="font-weight:600" x-text="(rec.skills_to_highlight||[]).join(', ') || 'None identified'"></div></div>
+            </div>
+            <button type="button" class="link" style="margin-top:10px" x-show="recIds.length" @click="openIds(recIds,'Recommendation')" x-text="`[Evidence: ${recIds.length}]`"></button>
+          </div>
+        </div>
+
+        <div class="g2" style="margin-top:12px">
+          <div class="card rise" style="--i:7;padding:18px 20px">
+            <div class="srow" style="justify-content:space-between"><b>Commonly requested skills</b><span class="sm mut">Share of postings</span></div>
+            <div style="margin-top:6px">
+              <template x-for="(s,i) in (brief.top_skills||[])" :key="s.skill">
+                <button type="button" class="row" @click="openIds(s.evidence_posting_ids,s.skill)">
+                  <span style="font-weight:500" x-text="s.skill"></span>
+                  <span class="meter"><div class="grow" :style="`width:${Math.round(s.share*100)}%;--i:${i}`"></div></span>
+                  <span class="num mono" x-text="`${s.posting_count} / ${Math.round(s.share*100)}%`"></span>
+                </button>
+              </template>
+              <p class="sm mut" x-show="!(brief.top_skills||[]).length">No recurring skills were identified in this sample.</p>
+            </div>
+          </div>
+          <div class="card rise" style="--i:8;padding:18px 20px">
+            <div class="srow" style="justify-content:space-between"><b>Posting activity</b><span class="sm mut" x-text="`${brief.demand.recency_window_days||0} day window`"></span></div>
+            <p class="sm mut" style="margin:6px 0" x-text="brief.demand.dated_postings ? `${brief.demand.recent_postings} of ${brief.demand.dated_postings} dated postings are recent (${((brief.demand.recent_posting_rate||0)*100).toFixed(1)}%).` : 'Posting dates were not available for this sample.'"></p>
+            <template x-for="(e,i) in (brief.demand.top_employers||[]).slice(0,6)" :key="e.employer">
+              <button type="button" class="row" @click="openEmployer(e.employer)">
+                <span style="font-weight:500" x-text="e.employer"></span>
+                <span class="meter"><div class="grow" :style="`width:${empPct(e)}%;--i:${i}`"></div></span>
+                <span class="num mono" x-text="e.posting_count"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <div class="card rise" style="--i:9;margin-top:12px;padding:18px 20px" x-show="(brief.insights||[]).length">
+          <div class="srow" style="justify-content:space-between"><b>Notable findings</b><span class="sm mut">High: 20 or more, Medium: 8 to 19, Low: 1 to 7 supporting postings</span></div>
+          <div style="margin-top:6px">
+            <template x-for="(i,idx) in (brief.insights||[])" :key="idx">
+              <div class="find">
+                <div><div style="font-weight:600" x-text="i.label"></div><div class="mut" style="font-size:13px" x-text="i.finding"></div><span class="chip sm" style="margin-top:8px" x-text="`Confidence: ${i.confidence}`"></span></div>
+                <button type="button" class="link" style="white-space:nowrap;align-self:flex-start" @click="openIds(i.evidence_posting_ids,i.label)" x-text="`[Evidence: ${i.supporting_postings}]`"></button>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <div class="card note rise" style="--i:10;margin-top:12px;padding:16px 20px" x-show="caveats.length">
+          <b>Coverage and caveats</b>
+          <ul class="mut sm" style="margin:8px 0 0;padding-left:18px"><template x-for="c in caveats" :key="c"><li x-text="c"></li></template></ul>
+        </div>
+      </div>
+
+      <div x-show="tab==='Markdown'" class="card" style="margin-top:18px;padding:18px 20px"><pre class="code mono" x-text="mdText(brief)"></pre></div>
+      <div x-show="tab==='JSON'" class="card" style="margin-top:18px;padding:18px 20px"><pre class="code mono" x-text="JSON.stringify(brief,null,2)"></pre></div>
+      <div x-show="tab==='Evidence'" class="card" style="margin-top:18px">
+        <template x-for="p in (brief.evidence||[])" :key="p.id">
+          <div class="evrow"><div style="min-width:0"><a :href="safeUrl(p.url)" target="_blank" rel="noopener noreferrer" x-text="p.title + (p.company ? ', ' + p.company : '')"></a><div class="sm mut" x-text="`${p.location||'Location not provided'}, ${p.source}`"></div></div><span class="sm mut mono" x-text="p.id"></span></div>
+        </template>
+        <div class="sm mut" style="padding:16px" x-show="!(brief.evidence||[]).length">No postings matched this search.</div>
+      </div>
+    </section>
+  </template>
+</main>
+
+<!-- Evidence drawer -->
+<div class="scrim" :class="(drawer.open||prefsOpen) && 'open'" @click="closeAll()"></div>
+<aside class="drawer" :class="drawer.open && 'open'" aria-label="Evidence">
+  <div class="dh"><div><b x-text="drawer.title"></b><div class="sm mut" x-text="`${drawer.items.length} source postings`"></div></div><button type="button" class="btn btn-s" @click="closeAll()">Close</button></div>
+  <div class="db">
+    <template x-for="p in drawer.items" :key="p.id">
+      <a class="dlink" :href="safeUrl(p.url)" target="_blank" rel="noopener noreferrer">
+        <div class="srow" style="justify-content:space-between;flex-wrap:nowrap"><b x-text="p.title"></b><span class="sm mut mono" x-text="p.id"></span></div>
+        <div class="sm mut" x-text="[p.company,p.location,p.source].filter(Boolean).join(', ')"></div>
+      </a>
+    </template>
+    <p class="sm mut" style="padding:16px" x-show="!drawer.items.length">No source URLs were attached to this item.</p>
+  </div>
+</aside>
+
+<!-- Preferences drawer -->
+<aside class="drawer" :class="prefsOpen && 'open'" aria-label="Preferences">
+  <div class="dh"><div><b>Search preferences</b><div class="sm mut">Defaults for new searches on this device.</div></div><button type="button" class="btn btn-s" @click="closeAll()">Close</button></div>
+  <div class="db" style="padding:16px">
+    <div style="margin-bottom:14px"><label class="lbl" for="p-state">Default U.S. state (optional)</label>
+      <select id="p-state" class="inp" x-model="q.state" @change="savePrefs()"><option value="">All of the U.S.</option><template x-for="s in STATES" :key="s"><option :value="s" x-text="s"></option></template></select>
+      <div class="sm mut" style="margin-top:6px">Applied when the work arrangement is On-site or Hybrid. Leave unselected to search all of the U.S.</div></div>
+    <div style="margin-bottom:14px"><label class="lbl" for="p-sen">Seniority</label><select id="p-sen" class="inp" x-model="q.seniority" @change="savePrefs()"><option value="">Any level</option><option>Entry level</option><option>Mid level</option><option>Senior</option><option>Lead / Principal</option></select></div>
+    <div style="margin-bottom:14px"><label class="lbl" for="p-cur">Salary currency</label><select id="p-cur" class="inp" x-model="q.currency" @change="savePrefs()"><option>USD</option><option>INR</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select></div>
+    <div style="margin-bottom:14px"><label class="lbl" for="p-max">Maximum postings</label><input id="p-max" class="inp mono" type="number" min="1" max="500" step="1" x-model.number="q.target" @change="savePrefs()"></div>
+  </div>
+</aside>
+
+<script>
+const STATES=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+const NODE_PROGRESS={intake:8,clarify_request:16,draft_search_plan:25,approve_search_plan:35,fetch_postings:58,broaden_search:58,start_analysis:72,dispatch_analysis:76,extract_batch:84,reduce_analysis:94,compose_brief:100};
+const NODE_STAGE={intake:0,clarify_request:0,draft_search_plan:1,approve_search_plan:2,fetch_postings:3,broaden_search:3,start_analysis:4,dispatch_analysis:4,extract_batch:4,reduce_analysis:5,compose_brief:6};
+const DEFAULT_LOC="United States";
+const NOMOTION=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function appData(){return{
+  STATES, steps:["Parse","Plan","Review","Fetch","Extract","Stats","Report"],
+  samples:[{label:"Data Analyst, USA",role:"Data Analyst",mode:"",state:""},{label:"Engineer, Texas",role:"Engineer",mode:"On-site",state:"Texas"},{label:"Product Manager, Remote",role:"Product Manager",mode:"Remote",state:""}],
+  userId:"", threadId:null, lastEvent:0, polling:false, busy:false, prefsOpen:false,
+  status:"ready", title:"", sub:"", progress:0, stage:0, error:"", planErr:"", pause:null, brief:null, tab:"Dashboard",
+  k:{n:0,med:0,rate:0},
+  q:{role:"",mode:"",state:"",seniority:"",currency:"USD",target:100},
+  edit:{role:"",mode:"",state:"",days:"",variants:"",target:100},
+  drawer:{open:false,title:"",items:[]},
+
+  init(){
+    let id=null;
+    try{id=localStorage.getItem("joveo-scout-user-id");Object.assign(this.q,JSON.parse(localStorage.getItem("roleradar-prefs")||"{}"))}catch(e){}
+    if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():`${Date.now()}-${Math.random()}`;try{localStorage.setItem("joveo-scout-user-id",id)}catch(e){}}
+    this.userId=id;
+    if(this.q.state&&!STATES.includes(this.q.state))this.q.state="";
+  },
+  savePrefs(){try{localStorage.setItem("roleradar-prefs",JSON.stringify({state:this.q.state,seniority:this.q.seniority,currency:this.q.currency,target:this.q.target}))}catch(e){}},
+  openPrefs(){this.drawer.open=false;this.prefsOpen=true},
+  closeAll(){this.drawer.open=false;this.prefsOpen=false},
+  useSample(s){this.q.role=s.role;this.q.mode=s.mode;this.q.state=s.state},
+
+  regional(m){return m==="On-site"||m==="Hybrid"},
+  locOf(mode,state){return this.regional(mode)&&state?state:DEFAULT_LOC},
+  stateOf(loc){return STATES.find(s=>s.toLowerCase()===String(loc||"").trim().toLowerCase())||""},
+
+  get chip(){return {ready:"Ready",running:"In progress",paused:"Review needed",completed:"Complete",cancelled:"Cancelled",failed:"Error"}[this.status]||this.status},
+  get rec(){return (this.brief&&this.brief.recommendations)||{}},
+  get recIds(){return [...new Set([...(this.rec.salary_band_evidence_posting_ids||[]),...(this.rec.skills_evidence_posting_ids||[])])]},
+  get caveats(){const n=(this.brief&&this.brief.run_notes)||{};return [...(n.limitations||[]),...(n.extraction_warnings||[]),...(n.assumptions||[])]},
+  get sourceSplit(){const t=(this.brief&&this.brief.run_notes&&this.brief.run_notes.provider_totals)||{};return Object.entries(t).map(([a,b])=>`${a} ${b}`).join("  ")||"Single source"},
+  get bar(){const s=this.brief.salary;if(s.q1==null)return{l:0,w:0,m:0};const max=(s.q3||1)*1.3;return{l:s.q1/max*100,w:Math.max(2,(s.q3-s.q1)/max*100),m:(s.median||s.q1)/max*100}},
+  empPct(e){const top=Math.max(1,...((this.brief.demand.top_employers)||[]).map(x=>x.posting_count));return Math.round(e.posting_count/top*100)},
+
+  money(v){const c=(this.brief&&this.brief.salary&&this.brief.salary.currency)||this.q.currency;if(v==null)return"N/A";try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}catch(e){return`${c} ${Math.round(v).toLocaleString()}`}},
+  safeUrl(u){return/^https?:\/\//i.test(u||"")?u:"#"},
+  tween(key,to){to=Number(to)||0;if(NOMOTION){this.k[key]=to;return}const s=performance.now(),d=900;const f=t=>{const p=Math.min(1,(t-s)/d);this.k[key]=to*(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
+
+  setStatus(s,t,sub){this.status=s;this.title=t;this.sub=sub},
+  bump(node){if(NODE_PROGRESS[node]!=null)this.progress=Math.max(this.progress,NODE_PROGRESS[node]);if(NODE_STAGE[node]!=null)this.stage=Math.max(this.stage,NODE_STAGE[node])},
+  async fetchEvents(){if(!this.threadId)return;const r=await fetch(`/api/runs/${encodeURIComponent(this.threadId)}/events?after=${this.lastEvent}`);if(!r.ok)return;const b=await r.json();(b.events||[]).forEach(e=>{if(e.sequence<=this.lastEvent)return;this.lastEvent=e.sequence;this.bump(e.node)})},
+  reset(){this.lastEvent=0;this.brief=null;this.pause=null;this.error="";this.planErr="";this.progress=0;this.stage=0;this.tab="Dashboard";this.k={n:0,med:0,rate:0};this.closeAll()},
+  fail(m){this.polling=false;this.busy=false;this.error=m;this.setStatus("failed","The search could not be completed","See the message above and try again.")},
+
+  applyRun(run){
+    if(run.status==="paused"){this.polling=false;this.busy=false;this.openPause(run.pause||{})}
+    else if(run.status==="completed"){
+      this.polling=false;this.busy=false;this.pause=null;this.progress=100;this.stage=7;this.brief=run.brief;this.tab="Dashboard";
+      this.setStatus("completed","Market brief ready",`${run.brief.observed_postings} matching postings.`);
+      this.k={n:0,med:0,rate:0};this.tween("n",run.brief.observed_postings);this.tween("med",run.brief.salary&&run.brief.salary.median);this.tween("rate",run.brief.salary&&run.brief.salary.disclosure_rate);
     }
-    let pauseFieldId = 0;
-    function field(labelText, value, type = "text") {
-      const wrap = element("div");
-      const label = element("label", "", labelText);
-      const input = element("input");
-      input.id = `pause-field-${++pauseFieldId}`;
-      label.htmlFor = input.id;
-      input.type = type;
-      input.value = safeText(value);
-      wrap.append(label, input);
-      return {wrap, input};
-    }
-    function selectField(labelText, value, options) {
-      const wrap = element("div");
-      const label = element("label", "", labelText);
-      const select = element("select");
-      select.id = `pause-field-${++pauseFieldId}`;
-      label.htmlFor = select.id;
-      options.forEach(([optionValue, optionLabel]) => {
-        const option = element("option", "", optionLabel);
-        option.value = optionValue;
-        select.append(option);
-      });
-      select.value = value || "";
-      wrap.append(label, select);
-      return {wrap, input: select};
-    }
-    function updateCoverageNotice() {
-      const mode = $("#work-mode").value;
-      const messages = {
-        "On-site": "On-site searches use Jooble for U.S. locations only; listings explicitly marked remote are excluded.",
-        Remote: "Remote searches use Himalayas listings worldwide without a country filter; Jooble is not queried.",
-        Hybrid: "Hybrid searches use U.S. Jooble listings marked hybrid; Himalayas is not queried."
-      };
-      $("#coverage-notice").textContent = messages[mode] || "Coverage: Jooble for U.S. regional listings; Himalayas for remote listings worldwide without a country filter.";
-    }
-    function setStatus(status, title, subtitle) {
-      $("#status-title").textContent = title;
-      $("#status-subtitle").textContent = subtitle;
-      const chip = $("#status-chip");
-      const labels = {Ready: "Ready", Running: "In progress", Paused: "Review needed", Completed: "Complete", Cancelled: "Cancelled", Failed: "Error"};
-      chip.textContent = labels[status] || status;
-      chip.className = `status-chip ${status.toLowerCase()}`;
-      $("#progress-track").hidden = !["Running", "Paused", "Completed"].includes(status);
-    }
-    function setProgress(value) {
-      const percent = Math.max(0, Math.min(100, value));
-      $("#progress-bar").style.width = `${percent}%`;
-      $("#progress-track").setAttribute("aria-valuenow", String(percent));
-    }
-    function updateProgress(node) {
-      const next = progressByNode[node];
-      if (next == null) return;
-      const current = Number($("#progress-track").getAttribute("aria-valuenow") || 0);
-      setProgress(Math.max(current, next));
-    }
-    function addEvent(event) {
-      if (event.sequence <= lastEvent) return;
-      lastEvent = event.sequence;
-      updateProgress(event.node);
-    }
-    async function fetchEvents() {
-      if (!threadId) return;
-      const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}/events?after=${lastEvent}`);
-      if (!response.ok) return;
-      const body = await response.json();
-      body.events.forEach(addEvent);
-    }
-    async function refreshStatus() {
-      const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}`);
-      if (!response.ok) throw new Error("Could not retrieve run status.");
-      const run = await response.json();
-      await fetchEvents();
-      if (run.status === "paused") {
-        polling = false;
-        const needsClarification = run.pause?.kind === "clarification";
-        setStatus("Paused", needsClarification ? "A little more information is needed" : "Review the search details", needsClarification ? "Adjust the role or location if needed." : "Confirm the role, location, and search terms before continuing.");
-        renderPause(run.pause);
-      } else if (run.status === "completed") {
-        polling = false;
-        setStatus("Completed", "Your market brief is ready", `${run.brief.observed_postings} matching postings.`);
-        setProgress(100);
-        briefData = run.brief;
-        renderBrief(briefData);
-      } else if (run.status === "cancelled") {
-        polling = false;
-        setStatus("Cancelled", "Search cancelled", "You can change the criteria and start again.");
-        $("#empty-state").hidden = false;
-      } else if (run.status === "failed") {
-        polling = false;
-        setStatus("Failed", "The search could not be completed", "Check the message below and try again.");
-        $("#error-card").textContent = run.error || "Unknown run error.";
-        $("#error-card").classList.add("visible");
-      }
-    }
-    async function poll() {
-      if (!polling || !threadId) return;
-      try {
-        await refreshStatus();
-      } catch (error) {
-        polling = false;
-        showError(error.message);
-        return;
-      }
-      if (polling) window.setTimeout(poll, 900);
-    }
-    function showError(message) {
-      $("#error-card").textContent = message;
-      $("#error-card").classList.add("visible");
-      setStatus("Failed", "The search could not be completed", "Check the message below and try again.");
-      $("#start-button").disabled = false;
-    }
-    function resetWorkspace() {
-      lastEvent = 0;
-      briefData = null;
-      setProgress(0);
-      $("#empty-state").hidden = true;
-      $("#pause-card").replaceChildren();
-      $("#pause-card").classList.remove("visible");
-      $("#error-card").replaceChildren();
-      $("#error-card").classList.remove("visible");
-      $("#brief").replaceChildren();
-      $("#brief").classList.remove("visible");
-    }
-    function renderPause(pause) {
-      const card = $("#pause-card");
-      card.replaceChildren();
-      card.classList.add("visible");
-      $("#empty-state").hidden = true;
-      const head = element("div", "pause-head");
-      head.append(element("h2", "", pause.kind === "clarification" ? "Refine the search" : "Review the search"));
-      card.append(head, element("p", "pause-description", pause.kind === "clarification" ? "Please check the role and location. You can edit either field before continuing." : "Check the details below. No postings will be collected until you continue."));
-      if (pause.kind === "clarification") {
-        const role = field("Job title", $("#role").value);
-        const location = field("Location", $("#location").value);
-        const grid = element("div", "two-col");
-        grid.append(role.wrap, location.wrap);
-        card.append(grid);
-        (pause.questions || []).forEach((question) => card.append(element("div", "question", question)));
-        const submit = element("button", "approve", "Continue");
-        submit.type = "button";
-        submit.addEventListener("click", () => resumeRun({answers: {}, role: role.input.value, location: location.input.value}));
-        const actions = element("div", "pause-actions");
-        actions.append(submit);
-        card.append(actions);
-      } else if (pause.kind === "plan_approval") {
-        const plan = pause.plan || {};
-        const role = field("Job title", plan.role);
-        const location = field("Location", plan.location);
-        const workMode = selectField("Work arrangement", plan.work_mode, [
-          ["", "Any arrangement"],
-          ["On-site", "On-site (U.S. only)"],
-          ["Remote", "Remote (worldwide)"],
-          ["Hybrid", "Hybrid (U.S. listings marked hybrid)"]
-        ]);
-        const dateRange = selectField("Posting date window", plan.posted_within_days, [
-          ["", "Any date"],
-          ["7", "Last 7 days"],
-          ["14", "Last 14 days"],
-          ["30", "Last 30 days"],
-          ["90", "Last 90 days"],
-          ["180", "Last 180 days"],
-          ["365", "Last 365 days"]
-        ]);
-        workMode.input.addEventListener("change", () => {
-          $("#work-mode").value = workMode.input.value;
-          updateCoverageNotice();
-        });
-        const variants = field("Search terms, separated by commas", (plan.title_variants || []).join(", "));
-        const target = field("Maximum postings", plan.target_postings, "number");
-        target.input.min = "1";
-        target.input.max = "500";
-        target.input.required = true;
-        const grid = element("div", "two-col");
-        grid.append(role.wrap, location.wrap, workMode.wrap);
-        const advanced = element("details", "optional-filters");
-        advanced.append(element("summary", "", "Search terms, date range, and result limit"), variants.wrap, dateRange.wrap, target.wrap);
-        card.append(grid, advanced);
-        const actions = element("div", "pause-actions");
-        const approve = element("button", "approve", "Continue to results");
-        approve.type = "button";
-        approve.addEventListener("click", () => {
-          const titleVariants = variants.input.value.split(",").map((value) => value.trim()).filter(Boolean);
-          const edited = {
-            ...plan,
-            role: role.input.value.trim(),
-            location: location.input.value.trim(),
-            work_mode: workMode.input.value || null,
-            posted_within_days: dateRange.input.value ? Number(dateRange.input.value) : null,
-            title_variants: titleVariants.length ? titleVariants : [role.input.value.trim()],
-            target_postings: Number(target.input.value)
-          };
-          resumeRun({approved: true, plan: edited});
-        });
-        const decline = element("button", "secondary", "Cancel");
-        decline.type = "button";
-        decline.addEventListener("click", () => resumeRun({approved: false}));
-        actions.append(approve, decline);
-        card.append(actions);
-      }
-    }
-    function money(value, currency) {
-      if (value == null) return "Not available";
-      try { return new Intl.NumberFormat(undefined, {style: "currency", currency, maximumFractionDigits: 2}).format(value); }
-      catch { return `${currency} ${Math.round(value).toLocaleString()}`; }
-    }
-    function metric(label, value, note) {
-      const wrap = element("div", "metric");
-      wrap.append(element("div", "metric-label", label), element("div", "metric-value", value), element("div", "metric-note", note));
-      return wrap;
-    }
-    function renderBrief(brief) {
-      const container = $("#brief");
-      container.replaceChildren();
-      container.classList.add("visible");
-      $("#pause-card").classList.remove("visible");
-      $("#empty-state").hidden = true;
-      const header = element("div", "brief-top");
-      const topline = element("div", "brief-topline");
-      const label = element("div", "eyebrow", "Market brief");
-      const exports = element("div", "export-actions");
-      const jsonButton = element("button", "", "Export JSON");
-      const mdButton = element("button", "", "Export Markdown");
-      jsonButton.type = mdButton.type = "button";
-      jsonButton.addEventListener("click", () => downloadBrief("json", brief));
-      mdButton.addEventListener("click", () => downloadBrief("md", brief));
-      exports.append(jsonButton, mdButton);
-      topline.append(label, exports);
-      header.append(topline, element("h2", "", `${brief.role} in ${brief.location}`), element("p", "brief-summary", brief.summary));
-      const metrics = element("div", "metrics");
-      const salary = brief.salary || {};
-      const disclosureRate = ((salary.disclosure_rate || 0) * 100).toFixed(1);
-      const disclosureNote = `${salary.disclosed_postings || 0} postings disclosed pay (${disclosureRate}%); ${salary.disclosure_count || 0} usable for calculations`;
-      metrics.append(
-        metric("Postings in sample", safeText(brief.observed_postings), "Matching the selected search"),
-        metric("Median annual salary", salary.median == null ? "Not available" : money(salary.median, salary.currency), disclosureNote),
-        metric("Middle 50% salary range", salary.q1 == null ? "Not available" : `${money(salary.q1, salary.currency)} – ${money(salary.q3, salary.currency)}`, salary.q1 == null ? "Not enough comparable salary data" : "Annualized for comparison")
-      );
-      const body = element("div", "brief-body");
-      const outlook = element("div", "outlook-panel");
-      const outlookIds = brief.hiring_outlook_evidence_posting_ids || [];
-      const outlookEvidence = element("button", "evidence-button", `View ${outlookIds.length} supporting postings`);
-      outlookEvidence.type = "button";
-      outlookEvidence.disabled = !outlookIds.length;
-      outlookEvidence.addEventListener("click", () => showEvidence(outlookIds));
-      outlook.append(
-        element("span", "outlook-label", "Hiring outlook"),
-        element("strong", "", brief.hiring_outlook || "Not available"),
-        outlookEvidence,
-        element("p", "", brief.hiring_outlook_reason || "No outlook reason was provided.")
-      );
-      body.append(outlook);
-      const recommendation = brief.recommendations || {};
-      const recommendationSection = section("Recommendation", "Based on the observed postings");
-      const recommendationGrid = element("div", "recommendation-grid");
-      recommendationGrid.append(
-        recommendationItem("Suggested job title", recommendation.suggested_job_title || brief.role),
-        recommendationItem("Salary band", recommendation.salary_band || "Insufficient evidence"),
-        recommendationItem("Skills to highlight", (recommendation.skills_to_highlight || []).join(", ") || "No recurring skills identified")
-      );
-      recommendationSection.append(recommendationGrid);
-      const recommendationIds = [
-        ...(recommendation.salary_band_evidence_posting_ids || []),
-        ...(recommendation.skills_evidence_posting_ids || [])
-      ];
-      if (recommendationIds.length) {
-        const recommendationEvidence = element("button", "evidence-button", `View ${new Set(recommendationIds).size} supporting postings`);
-        recommendationEvidence.type = "button";
-        recommendationEvidence.addEventListener("click", () => showEvidence([...new Set(recommendationIds)]));
-        recommendationSection.append(recommendationEvidence);
-      }
-      body.append(recommendationSection);
-      const demand = brief.demand || {};
-      const demandSection = section("Recent posting activity", "");
-      if (demand.dated_postings) {
-        demandSection.append(element("p", "brief-summary", `${demand.recent_postings} of ${demand.dated_postings} postings with dates were posted in the last ${demand.recency_window_days} days (${((demand.recent_posting_rate || 0) * 100).toFixed(1)}%).`));
-      } else {
-        demandSection.append(element("p", "brief-summary", "Posting dates were not available for this sample."));
-      }
-      const employers = (demand.top_employers || []).slice(0, 5);
-      if (employers.length) {
-        demandSection.append(element("h4", "subsection-title", "Employers with the most postings"));
-        const employerPills = element("div", "pills");
-        employers.forEach((employer) => employerPills.append(element("div", "skill-pill", `${employer.employer} · ${employer.posting_count}`)));
-        demandSection.append(employerPills);
-      }
-      if (demandSection.childNodes.length) body.append(demandSection);
-      const skillSection = section("Commonly requested skills", "Share of matching postings");
-      const pills = element("div", "pills");
-      (brief.top_skills || []).forEach((skill) => {
-        const pill = element("div", "skill-pill");
-        pill.append(element("span", "", skill.skill), element("strong", "", `${skill.posting_count} · ${Math.round(skill.share * 100)}%`));
-        pills.append(pill);
-      });
-      if (!brief.top_skills?.length) pills.append(element("span", "micro", "No recurring skills were identified in this sample."));
-      skillSection.append(pills);
-      body.append(skillSection);
-      const insightSection = section("Notable findings", "Confidence reflects distinct supporting postings");
-      insightSection.append(element("p", "confidence-note", "High: 20 or more; Medium: 8-19; Low: 1-7 supporting postings. This is evidence volume, not a probability."));
-      (brief.insights || []).forEach((insight) => {
-        const row = element("div", "insight");
-        const copy = element("div");
-        const title = element("div", "insight-title", insight.label);
-        const meta = element("div", "insight-meta");
-        meta.append(
-          element("span", "confidence-badge", `Confidence: ${insight.confidence}`),
-          element("span", "micro", `${insight.supporting_postings} supporting postings`)
-        );
-        copy.append(title, element("div", "insight-finding", insight.finding), meta);
-        const source = element("button", "evidence-button", `View ${insight.supporting_postings} sources`);
-        source.type = "button";
-        source.addEventListener("click", () => showEvidence(insight.evidence_posting_ids || []));
-        row.append(copy, source);
-        insightSection.append(row);
-      });
-      if (brief.insights?.length) body.append(insightSection);
-      const sourceSection = section("Source postings", `${(brief.evidence || []).length} postings`);
-      const sourceButton = element("button", "evidence-button", `View all ${(brief.evidence || []).length} postings`);
-      sourceButton.type = "button";
-      sourceButton.disabled = !brief.evidence?.length;
-      sourceButton.addEventListener("click", () => showEvidence((brief.evidence || []).map((posting) => posting.id)));
-      sourceSection.append(sourceButton);
-      const drawer = element("div", "evidence-drawer");
-      drawer.id = "evidence-drawer";
-      sourceSection.append(drawer);
-      body.append(sourceSection);
-      const notes = brief.run_notes || {};
-      const notesSection = section("Search notes", `${notes.postings_analyzed || 0} postings reviewed`);
-      if (notes.initial_request) notesSection.append(noteGroup("Request", [notes.initial_request]));
-      if (notes.questions_asked?.length) notesSection.append(noteGroup("Questions asked", notes.questions_asked));
-      const answers = Object.entries(notes.answers_given || {}).map(([question, answer]) => `${question}: ${answer}`);
-      if (answers.length) notesSection.append(noteGroup("Answers given", answers));
-      if (notes.assumptions?.length) notesSection.append(noteGroup("Assumptions", notes.assumptions));
-      if (notes.limitations?.length) notesSection.append(noteGroup("Coverage and limitations", notes.limitations));
-      if (notes.extraction_warnings?.length) notesSection.append(noteGroup("Warnings", notes.extraction_warnings));
-      if (notes.provider || notes.fx_source) {
-        const sourceInfo = [notes.provider, notes.fx_source].filter(Boolean);
-        notesSection.append(noteGroup("Sources and currency", sourceInfo));
-      }
-      if (notes.provider_totals && Object.keys(notes.provider_totals).length) {
-        const counts = Object.entries(notes.provider_totals).map(([name, count]) => `${name}: ${count}`).join(" · ");
-        notesSection.append(noteGroup("Source totals", [counts]));
-      }
-      body.append(notesSection);
-      container.append(header, metrics, body);
-    }
-    function section(title, note) {
-      const result = element("div", "brief-section");
-      const heading = element("div", "brief-section-title");
-      heading.append(element("h3", "", title), element("span", "micro", note));
-      result.append(heading);
-      return result;
-    }
-    function recommendationItem(label, value) {
-      const item = element("div", "recommendation-item");
-      item.append(element("div", "recommendation-label", label), element("div", "recommendation-value", value));
-      return item;
-    }
-    function noteGroup(title, values) {
-      const group = element("div", "notes-group");
-      group.append(element("h4", "", title));
-      const list = element("ul");
-      values.forEach((value) => list.append(element("li", "", value)));
-      group.append(list);
-      return group;
-    }
-    function showEvidence(ids) {
-      const drawer = $("#evidence-drawer");
-      drawer.replaceChildren();
-      const wanted = new Set(ids);
-      const matches = (briefData?.evidence || []).filter((posting) => wanted.has(posting.id));
-      if (!matches.length) drawer.append(element("div", "micro", "No source URLs were attached to this finding."));
-      matches.forEach((posting) => {
-        const row = element("div", "evidence-row");
-        const link = element("a", "", `${posting.title}${posting.company ? ` · ${posting.company}` : ""}`);
-        link.href = posting.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        row.append(link, element("span", "", `${posting.location || "Location not provided"} · ${posting.source} · ${posting.id}`));
-        drawer.append(row);
-      });
-      drawer.classList.add("visible");
-      drawer.scrollIntoView({behavior: "smooth", block: "nearest"});
-    }
-    function downloadBrief(kind, brief) {
-      const filename = `${brief.role.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${brief.location.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-market-brief`;
-      let content;
-      let mime;
-      if (kind === "json") {
-        content = JSON.stringify(brief, null, 2);
-        mime = "application/json";
-      } else {
-        const recommendation = brief.recommendations || {};
-        const notes = brief.run_notes || {};
-        const lines = [
-          `# Talent Market Brief: ${brief.role} in ${brief.location}`,
-          "",
-          `Generated: ${brief.generated_at}`,
-          "",
-          `## Summary`,
-          brief.summary,
-          "",
-          `## Market snapshot`,
-          `- Postings in sample: ${brief.observed_postings}`,
-          `- Median annual salary: ${brief.salary.median == null ? "Not available" : money(brief.salary.median, brief.salary.currency)}`,
-          `- Middle 50% salary range: ${brief.salary.q1 == null ? "Not available" : `${money(brief.salary.q1, brief.salary.currency)}–${money(brief.salary.q3, brief.salary.currency)}`}`,
-          `- Salary disclosure rate: ${brief.salary.disclosed_postings} of ${brief.observed_postings} postings (${(brief.salary.disclosure_rate * 100).toFixed(1)}%); ${brief.salary.disclosure_count} usable for calculations`,
-          `- Salary evidence: ${brief.salary.evidence_posting_ids.join(", ") || "Not available"}`,
-          "",
-          `## Recent activity`,
-          `- ${brief.demand.recent_postings} of ${brief.demand.dated_postings} dated postings were listed in the last ${brief.demand.recency_window_days} days.`,
-          `- Employers with the most postings: ${brief.demand.top_employers.map((employer) => `${employer.employer} (${employer.posting_count})`).join(", ") || "Not available"}`,
-          "",
-          `## Hiring outlook`,
-          `- ${brief.hiring_outlook}: ${brief.hiring_outlook_reason} [${(brief.hiring_outlook_evidence_posting_ids || []).join(", ")}]`,
-          "",
-          `## Recommendation`,
-          `- Suggested job title: ${recommendation.suggested_job_title || brief.role}`,
-          `- Salary band: ${recommendation.salary_band || "Insufficient evidence"} [${(recommendation.salary_band_evidence_posting_ids || []).join(", ")}]`,
-          `- Skills to highlight: ${(recommendation.skills_to_highlight || []).join(", ") || "None identified"} [${(recommendation.skills_evidence_posting_ids || []).join(", ")}]`,
-          "",
-          `## Commonly requested skills`,
-          ...(brief.top_skills.length ? brief.top_skills.map((skill) => `- ${skill.skill}: ${skill.posting_count} postings (${Math.round(skill.share * 100)}%) [${skill.evidence_posting_ids.join(", ")}]`) : ["- No recurring skills were identified in this sample."]),
-          "",
-          `## Findings`,
-          `Confidence thresholds: High >=20, Medium 8-19, Low 1-7 distinct supporting postings.`,
-          ...(brief.insights.length ? brief.insights.map((insight) => `- **${insight.label}** — ${insight.finding} (Confidence: ${insight.confidence}; ${insight.supporting_postings} supporting postings) [${insight.evidence_posting_ids.join(", ")}]`) : ["- No additional findings for this sample."]),
-          "",
-          `## Source postings`,
-          ...(brief.evidence.length ? brief.evidence.map((posting) => `- [${posting.title}${posting.company ? ` — ${posting.company}` : ""}](${posting.url}) (${posting.id})`) : ["- No postings matched this search."]),
-          "",
-          `## Method and coverage`,
-          `Initial request: ${notes.initial_request || "Not recorded"}`,
-          `Sources: ${notes.provider || "Not recorded"}.`,
-          `Questions asked: ${(notes.questions_asked || []).join(" | ") || "None"}`,
-          `Answers given: ${Object.entries(notes.answers_given || {}).map(([question, answer]) => `${question}: ${answer}`).join(" | ") || "None"}`,
-          `Assumptions: ${(notes.assumptions || []).join(" | ") || "None recorded"}`,
-          `Source totals: ${Object.entries(notes.provider_totals || {}).map(([name, count]) => `${name}: ${count}`).join(", ") || "Not available"}`,
-          `FX source: ${notes.fx_source || "Not recorded"}`,
-          ...(notes.limitations?.length ? notes.limitations.map((item) => `- ${item}`) : ["- No coverage limitations recorded."]),
-          ...(notes.extraction_warnings?.length ? notes.extraction_warnings.map((item) => `- Warning: ${item}`) : []),
-          ""
-        ];
-        content = lines.join("\n");
-        mime = "text/markdown";
-      }
-      const blob = new Blob([content], {type: `${mime};charset=utf-8`});
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${filename}.${kind}`;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    }
-    async function resumeRun(payload) {
-      const buttons = $("#pause-card").querySelectorAll("button");
-      buttons.forEach((button) => button.disabled = true);
-      setStatus("Running", "Updating your search", "Your changes have been recorded.");
-      try {
-        const response = await fetch(`/api/runs/${encodeURIComponent(threadId)}/resume`, {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(payload)
-        });
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.detail || body.error || "Could not resume run.");
-        $("#pause-card").classList.remove("visible");
-        if (body.status === "completed") {
-          polling = false;
-          await fetchEvents();
-          setStatus("Completed", "Your market brief is ready", `${body.brief.observed_postings} matching postings.`);
-          setProgress(100);
-          briefData = body.brief;
-          renderBrief(briefData);
-        } else {
-          polling = true;
-          poll();
-        }
-      } catch (error) {
-        showError(error.message);
-      }
-    }
-    $("#request-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      $("#start-button").disabled = true;
-      resetWorkspace();
-      setStatus("Running", "Preparing your search", "You’ll be asked to review the search details before results are collected.");
-      const payload = {
-        role: $("#role").value.trim(),
-        location: $("#location").value.trim(),
-        seniority: $("#seniority").value || null,
-        work_mode: $("#work-mode").value || null,
-        currency: $("#currency").value,
-        user_id: userId,
-        target_postings: Number($("#target").value)
-      };
-      try {
-        const response = await fetch("/api/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
-        const run = await response.json();
-        if (!response.ok) throw new Error(run.detail || run.error || "Could not start run.");
-        threadId = run.thread_id;
-        if (run.status === "paused") {
-          await fetchEvents();
-          const needsClarification = run.pause?.kind === "clarification";
-          setStatus("Paused", needsClarification ? "A little more information is needed" : "Review the search details", needsClarification ? "Adjust the role or location if needed." : "Confirm the role, location, and search terms before continuing.");
-          renderPause(run.pause);
-        } else if (run.status === "completed") {
-          await fetchEvents();
-          setStatus("Completed", "Your market brief is ready", `${run.brief.observed_postings} matching postings.`);
-          setProgress(100);
-          briefData = run.brief;
-          renderBrief(briefData);
-        } else if (run.status === "failed") {
-          throw new Error(run.error || "The run failed.");
-        } else {
-          polling = true;
-          poll();
-        }
-      } catch (error) {
-        showError(error.message);
-      } finally {
-        $("#start-button").disabled = false;
-      }
-    });
-    $("#work-mode").addEventListener("change", updateCoverageNotice);
-    updateCoverageNotice();
-  </script>
+    else if(run.status==="cancelled"){this.polling=false;this.busy=false;this.pause=null;this.setStatus("cancelled","Search cancelled","Change the criteria and run again.")}
+    else if(run.status==="failed"){this.fail(run.error||"The run failed.")}
+  },
+  openPause(p){
+    const plan=p.plan||{};this.planErr="";
+    if(p.kind==="plan_approval"){this.edit={role:plan.role||"",mode:plan.work_mode||"",state:this.stateOf(plan.location),days:plan.posted_within_days?String(plan.posted_within_days):"",variants:(plan.title_variants||[]).join(", "),target:plan.target_postings||100}}
+    else{this.edit={role:this.q.role,mode:this.q.mode,state:this.q.state,days:"",variants:"",target:this.q.target}}
+    this.pause=p;
+    this.setStatus("paused",p.kind==="clarification"?"More information needed":"Review the search plan","Waiting for your confirmation.");
+  },
+  async start(){
+    this.error="";
+    if(!String(this.q.role).trim()){this.error="Enter a job title to start a search.";return}
+    const t=Number(this.q.target);if(!(t>=1&&t<=500)){this.prefsOpen=true;this.error="Maximum postings must be between 1 and 500.";return}
+    this.busy=true;this.reset();this.setStatus("running","Preparing your search","You will review the plan before postings are collected.");this.progress=8;
+    const payload={role:this.q.role.trim(),location:this.locOf(this.q.mode,this.q.state),seniority:this.q.seniority||null,work_mode:this.q.mode||null,currency:this.q.currency,user_id:this.userId,target_postings:t};
+    try{
+      const r=await fetch("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const run=await r.json();if(!r.ok)throw new Error(run.detail||run.error||"Could not start run.");
+      this.threadId=run.thread_id;await this.fetchEvents();
+      if(["paused","completed","failed","cancelled"].includes(run.status))this.applyRun(run);
+      else{this.polling=true;this.poll()}
+    }catch(e){this.fail(e.message)}
+  },
+  async poll(){
+    if(!this.polling||!this.threadId)return;
+    try{const r=await fetch(`/api/runs/${encodeURIComponent(this.threadId)}`);if(!r.ok)throw new Error("Could not retrieve run status.");const run=await r.json();await this.fetchEvents();this.applyRun(run)}
+    catch(e){this.fail(e.message);return}
+    if(this.polling)setTimeout(()=>this.poll(),900);
+  },
+  async resume(payload){
+    this.busy=true;this.pause=null;this.setStatus("running","Updating your search","Your changes have been recorded.");
+    try{
+      const r=await fetch(`/api/runs/${encodeURIComponent(this.threadId)}/resume`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const body=await r.json();if(!r.ok)throw new Error(body.detail||body.error||"Could not resume run.");
+      if(body.status==="completed"){await this.fetchEvents();this.applyRun(body)}else{this.polling=true;this.poll()}
+    }catch(e){this.fail(e.message)}
+  },
+  resumeClarify(){
+    if(!String(this.edit.role).trim()){this.planErr="Job title is required.";return}
+    this.q.role=this.edit.role;this.q.state=this.edit.state;
+    this.resume({answers:{},role:this.edit.role,location:this.locOf(this.edit.mode,this.edit.state)});
+  },
+  approvePlan(){
+    const e=this.edit,plan=(this.pause&&this.pause.plan)||{};
+    if(!String(e.role).trim()){this.planErr="Job title is required.";return}
+    if(!(Number(e.target)>=1&&Number(e.target)<=500)){this.planErr="Maximum postings must be between 1 and 500.";return}
+    this.planErr="";
+    const v=String(e.variants).split(",").map(x=>x.trim()).filter(Boolean);
+    this.resume({approved:true,plan:{...plan,role:e.role.trim(),location:this.locOf(e.mode,e.state),work_mode:e.mode||null,posted_within_days:e.days?Number(e.days):null,title_variants:v.length?v:[e.role.trim()],target_postings:Number(e.target)}});
+  },
+
+  openIds(ids,title){const w=new Set(ids||[]);this.prefsOpen=false;this.drawer={open:true,title:title||"Evidence",items:(this.brief.evidence||[]).filter(p=>w.has(p.id))}},
+  openEmployer(name){this.prefsOpen=false;this.drawer={open:true,title:name,items:(this.brief.evidence||[]).filter(p=>p.company===name)}},
+
+  mdText(b){
+    const r=b.recommendations||{},n=b.run_notes||{},s=b.salary,m=v=>this.money(v);
+    return[
+      `# Talent Market Brief: ${b.role} in ${b.location}`,"",`Generated: ${b.generated_at}`,"","## Summary",b.summary,"",
+      "## Market snapshot",`- Postings in sample: ${b.observed_postings}`,`- Median annual salary: ${s.median==null?"Not available":m(s.median)}`,
+      `- Middle 50% salary range: ${s.q1==null?"Not available":`${m(s.q1)}–${m(s.q3)}`}`,
+      `- Salary disclosure rate: ${s.disclosed_postings} of ${b.observed_postings} postings (${(s.disclosure_rate*100).toFixed(1)}%); ${s.disclosure_count} usable for calculations`,
+      `- Salary evidence: ${(s.evidence_posting_ids||[]).join(", ")||"Not available"}`,"",
+      "## Recent activity",`- ${b.demand.recent_postings} of ${b.demand.dated_postings} dated postings were listed in the last ${b.demand.recency_window_days} days.`,
+      `- Employers with the most postings: ${b.demand.top_employers.map(e=>`${e.employer} (${e.posting_count})`).join(", ")||"Not available"}`,"",
+      "## Hiring outlook",`- ${b.hiring_outlook}: ${b.hiring_outlook_reason} [${(b.hiring_outlook_evidence_posting_ids||[]).join(", ")}]`,"",
+      "## Recommendation",`- Suggested job title: ${r.suggested_job_title||b.role}`,`- Salary band: ${r.salary_band||"Insufficient evidence"} [${(r.salary_band_evidence_posting_ids||[]).join(", ")}]`,
+      `- Skills to highlight: ${(r.skills_to_highlight||[]).join(", ")||"None identified"} [${(r.skills_evidence_posting_ids||[]).join(", ")}]`,"",
+      "## Commonly requested skills",...(b.top_skills.length?b.top_skills.map(k=>`- ${k.skill}: ${k.posting_count} postings (${Math.round(k.share*100)}%) [${k.evidence_posting_ids.join(", ")}]`):["- No recurring skills were identified in this sample."]),"",
+      "## Findings","Confidence thresholds: High >=20, Medium 8-19, Low 1-7 distinct supporting postings.",
+      ...(b.insights.length?b.insights.map(i=>`- **${i.label}**: ${i.finding} (Confidence: ${i.confidence}; ${i.supporting_postings} supporting postings) [${i.evidence_posting_ids.join(", ")}]`):["- No additional findings for this sample."]),"",
+      "## Source postings",...(b.evidence.length?b.evidence.map(p=>`- [${p.title}${p.company?`, ${p.company}`:""}](${p.url}) (${p.id})`):["- No postings matched this search."]),"",
+      "## Method and coverage",`Initial request: ${n.initial_request||"Not recorded"}`,`Sources: ${n.provider||"Not recorded"}.`,
+      `Questions asked: ${(n.questions_asked||[]).join(" | ")||"None"}`,
+      `Answers given: ${Object.entries(n.answers_given||{}).map(([a,c])=>`${a}: ${c}`).join(" | ")||"None"}`,
+      `Assumptions: ${(n.assumptions||[]).join(" | ")||"None recorded"}`,
+      `Source totals: ${Object.entries(n.provider_totals||{}).map(([a,c])=>`${a}: ${c}`).join(", ")||"Not available"}`,
+      `FX source: ${n.fx_source||"Not recorded"}`,
+      ...((n.limitations||[]).length?n.limitations.map(x=>`- ${x}`):["- No coverage limitations recorded."]),
+      ...((n.extraction_warnings||[]).map(x=>`- Warning: ${x}`)),""
+    ].join("\n");
+  },
+  download(kind){
+    const b=this.brief,slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,"-");
+    const content=kind==="json"?JSON.stringify(b,null,2):this.mdText(b);
+    const mime=kind==="json"?"application/json":"text/markdown";
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:`${mime};charset=utf-8`}));
+    a.download=`${slug(b.role)}-${slug(b.location)}-market-brief.${kind}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+}}
+</script>
 </body>
 </html>
