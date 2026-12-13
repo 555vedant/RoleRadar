@@ -1,5 +1,7 @@
 import httpx
 
+import src.app.analytics as analytics
+from src.app.analytics import summarize_salary
 from src.app.jobs import JobProvider, deduplicate_postings
 from src.app.models import JobPosting, SearchPlan
 
@@ -138,6 +140,61 @@ def test_jooble_regional_payload_and_salary_normalization(monkeypatch):
         "page": 1,
         "ResultOnPage": 1,
     }
+
+
+def test_jooble_salary_without_explicit_currency_is_not_assumed_usd(monkeypatch):
+    monkeypatch.setenv("JOOBLE_API_KEY", "test-jooble-key")
+    monkeypatch.delenv("JOOBLE_COUNTRY", raising=False)
+    monkeypatch.delenv("HIMALAYAS_API_KEY", raising=False)
+
+    def unexpected_fx(source, target):
+        raise AssertionError("FX must not run without an explicit source currency.")
+
+    monkeypatch.setattr(
+        "src.app.jobs.httpx.post",
+        lambda url, **kwargs: Response(
+            {
+                "totalCount": 2,
+                "jobs": [
+                    {
+                        "id": "bare-amount",
+                        "title": "Data Analyst",
+                        "salary": "100000 - 120000 per year",
+                        "link": "https://jooble.org/jdp/bare-amount",
+                    },
+                    {
+                        "id": "ambiguous-dollar",
+                        "title": "Data Analyst",
+                        "salary": "$120,000 - $140,000 per year",
+                        "link": "https://jooble.org/jdp/ambiguous-dollar",
+                    },
+                ],
+            }
+        ),
+    )
+    monkeypatch.setattr("src.app.analytics._fx_rate", unexpected_fx)
+
+    result = JobProvider().search(
+        SearchPlan(
+            role="Data Analyst",
+            location="Austin, Texas",
+            title_variants=["Data Analyst"],
+            target_postings=5,
+            work_mode="On-site",
+        )
+    )
+    salary, limitations = summarize_salary(result.postings, "INR")
+
+    assert len(result.postings) == 2
+    assert all(posting.salary_currency is None for posting in result.postings)
+    assert salary.disclosed_postings == 2
+    assert salary.disclosure_count == 0
+    assert salary.median is None
+    assert salary.unavailable_reason == (
+        "Salary information was present, but no posting included both a usable "
+        "currency and pay period."
+    )
+    assert all("omitted currency" in limitation for limitation in limitations)
 
 
 def test_jooble_country_mismatch_skips_only_jooble(monkeypatch):

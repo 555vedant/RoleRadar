@@ -564,11 +564,15 @@ def compose_brief(state: ScoutState) -> dict[str, Any]:
         *state.get("source_caveats", []),
     ]
     assumptions = list(state.get("assumptions", []))
-    if salary["disclosed_postings"]:
+    if salary["disclosure_count"]:
         assumptions.append(
-            "Salary ranges are represented by one midpoint per posting; a single-sided disclosure is treated as a point value."
+            "Usable salary ranges are represented by one midpoint per posting; a single-sided disclosure is treated as a point value."
         )
-        if any(posting.salary_period != "year" for posting in postings if posting.salary_period):
+        usable_salary_ids = set(salary["evidence_posting_ids"])
+        if any(
+            posting.id in usable_salary_ids and posting.salary_period != "year"
+            for posting in postings
+        ):
             assumptions.append(
                 "Non-annual pay is annualized with fixed schedule factors: 2,080 hours, 260 days, 52 weeks, or 12 months per year."
             )

@@ -11,7 +11,7 @@ No matched postings were returned for Data Analyst in Bangalore from Himalayas. 
 - Provider: Himalayas
 - Recent postings: 0 of 0 dated entries within 30 days
 - Top employers: Not available
-- Median annual pay: unavailable (No usable disclosed salary observations were available.)
+- Median annual pay: unavailable (No salary data was disclosed in the matched postings.)
 - Middle 50% annual pay: unavailable
 - IQR width: Not available
 - Salary disclosure rate: 0.0% (0 postings disclosed)

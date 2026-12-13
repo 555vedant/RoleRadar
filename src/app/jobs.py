@@ -402,7 +402,7 @@ def _salary_period(value: Any) -> str | None:
 
 
 def _parse_jooble_salary(
-    value: Any, country: str | None
+    value: Any,
 ) -> tuple[float | None, float | None, str | None, str | None, str | None]:
     raw = _clean_text(value)
     if isinstance(value, dict):
@@ -413,7 +413,7 @@ def _parse_jooble_salary(
         raw = " - ".join(str(item) for item in (lower, upper) if item is not None)
         if currency:
             raw = f"{raw} {currency}".strip()
-        return lower, upper, currency or COUNTRY_CURRENCY.get(country or ""), period, raw or None
+        return lower, upper, currency, period, raw or None
 
     text = raw
     period = _salary_period(text)
@@ -423,9 +423,6 @@ def _parse_jooble_salary(
             if symbol in text:
                 currency = code
                 break
-    if currency is None and "$" in text and country in {"au", "ca", "nz", "us"}:
-        currency = COUNTRY_CURRENCY[country]
-
     matches = re.findall(
         r"(?<![\w])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*[kK]?",
         text,
@@ -565,7 +562,7 @@ class JobProvider:
             sources_queried.append("Jooble")
             try:
                 jooble_postings, jooble_total, invalid_links = self._search_jooble(
-                    plan, target_country
+                    plan
                 )
                 postings.extend(jooble_postings)
                 if jooble_total is not None:
@@ -721,7 +718,7 @@ class JobProvider:
         )
 
     def _search_jooble(
-        self, plan: SearchPlan, country: str | None
+        self, plan: SearchPlan
     ) -> tuple[list[JobPosting], int | None, int]:
         if not self.jooble_key:
             return [], None, 0
@@ -774,7 +771,7 @@ class JobProvider:
                         invalid_links += 1
                         continue
                     salary_min, salary_max, currency, period, salary_raw = (
-                        _parse_jooble_salary(row.get("salary"), country)
+                        _parse_jooble_salary(row.get("salary"))
                     )
                     results.append(
                         JobPosting(
@@ -789,7 +786,7 @@ class JobProvider:
                             posted_at=_normalize_date(row.get("updated")),
                             salary_min=salary_min,
                             salary_max=salary_max,
-                            salary_currency=currency or COUNTRY_CURRENCY.get(country or ""),
+                            salary_currency=currency,
                             salary_period=period,
                             salary_raw=salary_raw,
                             source="Jooble",

@@ -21,7 +21,7 @@
     "q3": null,
     "iqr": null,
     "evidence_posting_ids": [],
-    "unavailable_reason": "No usable disclosed salary observations were available."
+    "unavailable_reason": "No salary data was disclosed in the matched postings."
   },
   "demand": {
     "observed_postings": 0,

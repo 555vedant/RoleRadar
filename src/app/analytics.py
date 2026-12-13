@@ -294,7 +294,13 @@ def summarize_salary(
 
     evidence_ids = _unique_ids(posting_id for posting_id, _ in observations)
     if not observations:
-        reason = "No usable disclosed salary observations were available."
+        if disclosed_ids:
+            reason = (
+                "Salary information was present, but no posting included both a usable "
+                "currency and pay period."
+            )
+        else:
+            reason = "No salary data was disclosed in the matched postings."
         if fx_failures:
             reason = "Salary observations were withheld because live FX rates were unavailable."
             limitations.append(

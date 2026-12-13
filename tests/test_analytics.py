@@ -114,6 +114,15 @@ def test_invalid_or_incomplete_salary_is_excluded_but_disclosure_is_counted():
     assert len(limitations) == 2
 
 
+def test_missing_salary_is_reported_as_unavailable_not_estimated():
+    summary, limitations = summarize_salary([posting("undisclosed")], "INR")
+
+    assert summary.disclosed_postings == 0
+    assert summary.median is None
+    assert summary.unavailable_reason == "No salary data was disclosed in the matched postings."
+    assert limitations == []
+
+
 def test_unparsed_salary_text_counts_as_disclosed_but_not_as_an_observation():
     posting_with_raw_salary = JobPosting(
         id="raw-salary",

@@ -283,7 +283,11 @@ pre.code{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12px;line
           <div class="card kpi lift rise" style="--i:0;padding:16px"><div class="sm mut" style="font-weight:600">Postings in sample</div><div class="v mono" x-text="Math.round(k.n)"></div><div class="sm mut mono" x-text="sourceSplit"></div></div>
           <div class="card kpi lift rise" style="--i:1;padding:16px"><div class="sm mut" style="font-weight:600">Median annual pay</div><div class="v mono" x-text="brief.salary.median==null ? 'N/A' : money(k.med)"></div><div class="sm mut" x-text="`${brief.salary.disclosure_count||0} usable disclosures`"></div></div>
           <div class="card kpi lift rise" style="--i:2;padding:16px"><div class="sm mut" style="font-weight:600">Middle 50% range</div><div class="v s mono" x-text="brief.salary.q1==null ? 'N/A' : `${money(brief.salary.q1)} to ${money(brief.salary.q3)}`"></div><div class="sm mut">Annualized</div></div>
-          <div class="card kpi lift rise" style="--i:3;padding:16px"><div class="sm mut" style="font-weight:600">Disclosure confidence</div><div class="v mono" x-text="(k.rate*100).toFixed(1)+'%'"></div><div class="sm mut" x-text="`${brief.salary.disclosed_postings||0} postings disclosed pay`"></div></div>
+          <div class="card kpi lift rise" style="--i:3;padding:16px"><div class="sm mut" style="font-weight:600">Salary disclosure rate</div><div class="v mono" x-text="(k.rate*100).toFixed(1)+'%'"></div><div class="sm mut" x-text="`${brief.salary.disclosed_postings||0} postings disclosed pay`"></div></div>
+        </div>
+
+        <div class="card note rise" style="--i:4;margin-top:12px;padding:14px 18px" x-show="brief.salary.median==null">
+          <div class="sm mut" x-text="brief.salary.unavailable_reason || 'No reliable salary estimate is available from the source postings.'"></div>
         </div>
 
         <div class="card rise" style="--i:4;margin-top:12px;padding:18px 20px" x-show="brief.salary.q1!=null">
@@ -515,6 +519,7 @@ function appData(){return{
       "## Market snapshot",`- Postings in sample: ${b.observed_postings}`,`- Median annual salary: ${s.median==null?"Not available":m(s.median)}`,
       `- Middle 50% salary range: ${s.q1==null?"Not available":`${m(s.q1)}–${m(s.q3)}`}`,
       `- Salary disclosure rate: ${s.disclosed_postings} of ${b.observed_postings} postings (${(s.disclosure_rate*100).toFixed(1)}%); ${s.disclosure_count} usable for calculations`,
+      ...(s.median==null?[`- Salary availability: ${s.unavailable_reason||"No reliable salary estimate is available from the source postings."}`]:[]),
       `- Salary evidence: ${(s.evidence_posting_ids||[]).join(", ")||"Not available"}`,"",
       "## Recent activity",`- ${b.demand.recent_postings} of ${b.demand.dated_postings} dated postings were listed in the last ${b.demand.recency_window_days} days.`,
       `- Employers with the most postings: ${b.demand.top_employers.map(e=>`${e.employer} (${e.posting_count})`).join(", ")||"Not available"}`,"",

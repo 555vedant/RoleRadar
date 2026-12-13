@@ -6,7 +6,8 @@ import pytest
 from langgraph.types import Command
 
 from src.app import graph as graph_module
-from src.app.graph import dispatch_analysis, graph
+from src.app.analytics import summarize_demand, summarize_salary
+from src.app.graph import compose_brief, dispatch_analysis, graph
 from src.app.models import JobPosting
 from src.app.telemetry import get_events
 
@@ -179,6 +180,47 @@ def test_full_graph_reduces_over_200_source_linked_postings(monkeypatch):
         if event["node"] == "extract_batch" and event["status"] == "completed"
     ]
     assert len(batches) == 5
+
+
+def test_brief_does_not_claim_salary_calculations_without_currency():
+    posting = JobPosting(
+        id="missing-currency",
+        title="Data Analyst",
+        location="Austin, Texas",
+        url="https://jooble.org/jdp/missing-currency",
+        salary_min=100000,
+        salary_max=120000,
+        salary_period="year",
+        salary_raw="100000-120000 per year",
+        source="Jooble",
+    )
+    salary, salary_limitations = summarize_salary([posting], "INR")
+    demand, demand_limitations = summarize_demand([posting])
+    state = {
+        "role": "Data Analyst",
+        "location": "Austin, Texas",
+        "currency": "INR",
+        "target_postings": 1,
+        "postings": [posting.model_dump(mode="json")],
+        "analysis": {
+            "skills": [],
+            "salary": salary.model_dump(mode="json"),
+            "demand": demand.model_dump(mode="json"),
+            "insights": [],
+            "salary_limitations": salary_limitations,
+            "demand_limitations": demand_limitations,
+            "extraction_warnings": [],
+        },
+    }
+
+    brief = compose_brief(state)["brief"]
+
+    assert brief["salary"]["median"] is None
+    assert brief["recommendations"]["salary_band"] == (
+        "Insufficient evidence to recommend a salary band"
+    )
+    assert not any("midpoint" in item for item in brief["run_notes"]["assumptions"])
+    assert any("omitted currency" in item for item in brief["run_notes"]["limitations"])
 
 
 def test_edited_approved_plan_drives_retrieval_and_final_brief(monkeypatch):
