@@ -1,0 +1,499 @@
+{
+  "role": "Data Analyst",
+  "location": "United States",
+  "seniority": "Entry level",
+  "work_mode": null,
+  "generated_at": "2026-12-14T12:10:05.870369+00:00",
+  "summary": "We observed 9 matched postings for Data Analyst in United States from Jooble + Himalayas. Findings below describe only these source-linked postings; they are not a complete market census.",
+  "summary_evidence_posting_ids": [
+    "jooble:-825385573590916962",
+    "jooble:-8832708600759045370",
+    "jooble:-4658865489618096230",
+    "jooble:-6834145465068952429",
+    "jooble:-1725191117823238219",
+    "jooble:4788033196371036784",
+    "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+    "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+    "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst"
+  ],
+  "observed_postings": 9,
+  "observed_posting_ids": [
+    "jooble:-825385573590916962",
+    "jooble:-8832708600759045370",
+    "jooble:-4658865489618096230",
+    "jooble:-6834145465068952429",
+    "jooble:-1725191117823238219",
+    "jooble:4788033196371036784",
+    "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+    "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+    "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst"
+  ],
+  "salary": {
+    "currency": "USD",
+    "period": "year",
+    "disclosed_postings": 5,
+    "disclosure_count": 3,
+    "disclosure_rate": 0.5555555555555556,
+    "disclosure_evidence_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+      "jooble:-1725191117823238219",
+      "jooble:-4658865489618096230",
+      "jooble:-6834145465068952429",
+      "jooble:-825385573590916962",
+      "jooble:-8832708600759045370",
+      "jooble:4788033196371036784"
+    ],
+    "disclosed_salary_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+      "jooble:-825385573590916962",
+      "jooble:4788033196371036784"
+    ],
+    "q1": 58520,
+    "median": 64000,
+    "q3": 74500,
+    "iqr": 15980,
+    "evidence_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level"
+    ],
+    "unavailable_reason": null
+  },
+  "demand": {
+    "observed_postings": 9,
+    "dated_postings": 9,
+    "recency_window_days": 30,
+    "recent_postings": 9,
+    "recent_posting_rate": 1,
+    "dated_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+      "jooble:-1725191117823238219",
+      "jooble:-4658865489618096230",
+      "jooble:-6834145465068952429",
+      "jooble:-825385573590916962",
+      "jooble:-8832708600759045370",
+      "jooble:4788033196371036784"
+    ],
+    "recent_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+      "jooble:-1725191117823238219",
+      "jooble:-4658865489618096230",
+      "jooble:-6834145465068952429",
+      "jooble:-825385573590916962",
+      "jooble:-8832708600759045370",
+      "jooble:4788033196371036784"
+    ],
+    "top_employers": [
+      {
+        "employer": "Arsenault",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:-4658865489618096230"
+        ]
+      },
+      {
+        "employer": "D&A Services LLC",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:4788033196371036784"
+        ]
+      },
+      {
+        "employer": "ERG",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst"
+        ]
+      },
+      {
+        "employer": "Global Channel Management",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:-825385573590916962"
+        ]
+      },
+      {
+        "employer": "Global Channel Management, Inc.",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst"
+        ]
+      },
+      {
+        "employer": "GuruSchools",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:-1725191117823238219"
+        ]
+      },
+      {
+        "employer": "Recidiviz",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level"
+        ]
+      },
+      {
+        "employer": "Staffing Data Services Agency",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:-6834145465068952429"
+        ]
+      },
+      {
+        "employer": "Wilson",
+        "posting_count": 1,
+        "share": 0.1111111111111111,
+        "evidence_posting_ids": [
+          "jooble:-8832708600759045370"
+        ]
+      }
+    ]
+  },
+  "top_skills": [
+    {
+      "skill": "Excel",
+      "posting_count": 2,
+      "share": 0.2222222222222222,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+        "jooble:-825385573590916962"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "label": "Posting recency (30 days)",
+      "finding": "9 of 9 postings with valid dates (100.0%) were posted within 30 days.",
+      "confidence": "Medium",
+      "supporting_postings": 9,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+        "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+        "jooble:-1725191117823238219",
+        "jooble:-4658865489618096230",
+        "jooble:-6834145465068952429",
+        "jooble:-825385573590916962",
+        "jooble:-8832708600759045370",
+        "jooble:4788033196371036784"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Arsenault",
+      "finding": "Arsenault has 1 of 9 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:-4658865489618096230"
+      ]
+    },
+    {
+      "label": "Top hiring employer: D&A Services LLC",
+      "finding": "D&A Services LLC has 1 of 9 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:4788033196371036784"
+      ]
+    },
+    {
+      "label": "Top hiring employer: ERG",
+      "finding": "ERG has 1 of 9 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Global Channel Management",
+      "finding": "Global Channel Management has 1 of 9 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:-825385573590916962"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Global Channel Management, Inc.",
+      "finding": "Global Channel Management, Inc. has 1 of 9 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst"
+      ]
+    },
+    {
+      "label": "Salary disclosure",
+      "finding": "5 of 9 observed postings disclosed pay (55.6%).",
+      "confidence": "Medium",
+      "supporting_postings": 9,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+        "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+        "jooble:-1725191117823238219",
+        "jooble:-4658865489618096230",
+        "jooble:-6834145465068952429",
+        "jooble:-825385573590916962",
+        "jooble:-8832708600759045370",
+        "jooble:4788033196371036784"
+      ]
+    },
+    {
+      "label": "Annual compensation",
+      "finding": "Median disclosed annualized pay is USD 64,000.00; the middle 50% is USD 58,520.00–74,500.00 (IQR width USD 15,980.00).",
+      "confidence": "Low",
+      "supporting_postings": 3,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+        "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level"
+      ]
+    },
+    {
+      "label": "Demanded skill: Excel",
+      "finding": "Excel appears in 2 of 22% of observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 2,
+      "evidence_posting_ids": [
+        "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+        "jooble:-825385573590916962"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band": "USD 58,520.00–74,500.00 annualized",
+    "skills_to_highlight": [
+      "Excel"
+    ],
+    "salary_band_evidence_posting_ids": [
+      "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level"
+    ],
+    "skills_evidence_posting_ids": [
+      "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "jooble:-825385573590916962"
+    ]
+  },
+  "hiring_outlook": "Favourable",
+  "hiring_outlook_reason": "The source returned 9 matching postings, a modest observed sample; the label describes observed listing volume only.",
+  "hiring_outlook_evidence_posting_ids": [
+    "jooble:-825385573590916962",
+    "jooble:-8832708600759045370",
+    "jooble:-4658865489618096230",
+    "jooble:-6834145465068952429",
+    "jooble:-1725191117823238219",
+    "jooble:4788033196371036784",
+    "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+    "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+    "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst"
+  ],
+  "run_notes": {
+    "initial_request": "Data Analyst, United States",
+    "questions_asked": [],
+    "answers_given": {},
+    "postings_analyzed": 9,
+    "assumptions": [
+      "Usable salary ranges are represented by one midpoint per posting; a single-sided disclosure is treated as a point value.",
+      "Non-annual pay is annualized with fixed schedule factors: 2,080 hours, 260 days, 52 weeks, or 12 months per year."
+    ],
+    "limitations": [
+      "Salary for posting jooble:-825385573590916962 omitted currency or pay period and was excluded.",
+      "Salary for posting jooble:4788033196371036784 omitted currency or pay period and was excluded.",
+      "This integration uses Jooble for U.S.-based regional listings only; Jooble does not provide non-U.S. coverage here.",
+      "Himalayas is searched worldwide for remote listings without a country filter; it does not represent local on-site openings.",
+      "The date window uses Jooble's last-updated timestamps and Himalayas' publication dates.",
+      "Merged postings are deduplicated by canonical URL and company/title/location; Jooble records take precedence on duplicates.",
+      "Jooble totalCount is source-reported; Himalayas counts are fetched records, and provider counts are not additive after deduplication.",
+      "Job links are carried through from the source and may expire when a posting closes or is removed.",
+      "11 postings outside the 14-day search window were excluded.",
+      "20 posting(s) without explicit seniority evidence in their title or description were excluded to avoid an unverified level match.",
+      "Only 9 matched postings were returned against a target of 10; this is a source-limited observed sample, not a census."
+    ],
+    "extraction_warnings": [
+      "Gemini did not reproduce the approved search arguments; the exact approved arguments were used instead (NotFound).",
+      "Batch 1: deterministic taxonomy used; LLM extraction unavailable (NotFound)."
+    ],
+    "provider_totals": {
+      "Jooble": 180568,
+      "Himalayas": 20
+    },
+    "provider": "Jooble + Himalayas",
+    "fx_source": "Frankfurter public FX API when currency conversion is required"
+  },
+  "evidence": [
+    {
+      "id": "jooble:-825385573590916962",
+      "title": "Junior Data analyst",
+      "company": "Global Channel Management",
+      "location": "Framingham, MA",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-825385573590916962?p=1&pos=2&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=78&brelb=10&scr=725.5704&bscr=725.5704&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...Junior <b>Data Analyst </b>\r\n Framingham, Massachusetts, United States \r\n$ 27.00 - 28.00 (US Dollar) \r\n About the Job Junior Data Analyst...&nbsp;&nbsp;...analyst needs 1-5 years' experience (Admin experience, data <b>entry,</b> junior <b>level </b>analyst) \r\n Junior Data analyst requires: \r\n Expert Excel skills...&nbsp;",
+      "posted_at": "2026-12-11T00:00:00",
+      "salary_min": 27,
+      "salary_max": 28,
+      "salary_currency": null,
+      "salary_period": "hour",
+      "salary_raw": "$27 - $28 per hour",
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-8832708600759045370",
+      "title": "Junior Data Analyst (Entry-Level)",
+      "company": "Wilson",
+      "location": "New York, NY",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-8832708600759045370?p=1&pos=4&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=30&brelb=10&scr=710.9733&bscr=710.9733&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...About the job Junior <b>Data Analyst (Entry-Level)</b>\nAs the Data Analyst for the Security Analytics & Innovation team you will help in the development, deployment and administration of Analytical Products as well as Metrics & Reporting that supports the Security strategy, decision...&nbsp;",
+      "posted_at": "2026-12-13T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-4658865489618096230",
+      "title": "Junior Data Analyst (Remote)",
+      "company": "Arsenault",
+      "location": "New York, NY",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-4658865489618096230?p=1&pos=5&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=102&brelb=10&scr=705.3053&bscr=705.3053&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...About the job Junior <b>Data Analyst </b>(Remote)\nJunior Data Analyst\nArsenault is hiring a Junior Data Analyst (Remote) for our NY headquarters. We are seeking exceptional <b>entry-level </b>talent for this role.\nDesired Skillsets:\nWilling to provide on the job training\nMust be a...&nbsp;",
+      "posted_at": "2026-12-10T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-6834145465068952429",
+      "title": "Junior Data Analyst Entry Level (MTV)",
+      "company": "Staffing Data Services Agency",
+      "location": "Dallas, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-6834145465068952429?p=1&pos=9&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=30&brelb=10&scr=677.35956&bscr=677.35956&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...Junior <b>Data Analyst Entry Level </b>(MTV)Dallas, Texas, United StatesAbout the JobThis is an entry-level position on our client's operations team, which is responsible for ensuring the quality of software. The team performs quality assurance on new software, reports bugs,...&nbsp;",
+      "posted_at": "2026-12-13T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-1725191117823238219",
+      "title": "Junior Data Analyst",
+      "company": "GuruSchools",
+      "location": "New Johnsonville, TN",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-1725191117823238219?p=1&pos=12&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=30&brelb=10&scr=669.7207&bscr=669.7207&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...Position: Junior <b>Data Analyst\n</b>Location: New Johnsonville, TN\nExperience: 0–2 Years\nEmployment Type: Full-Time\nWork Mode: Remote (Work...&nbsp;&nbsp;...Role Overview We are seeking motivated recent graduates and <b>entry-level </b>professionals with 0–2 years of experience to join our Data Analytics...&nbsp;",
+      "posted_at": "2026-12-13T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:4788033196371036784",
+      "title": "Junior Data Analyst",
+      "company": "D&A Services LLC",
+      "location": "Des Plaines, IL",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/4788033196371036784?p=1&pos=16&rgn=0&cid=26507&ckey=Entry+level+Data+Analyst&jobAge=78&brelb=10&scr=662.19055&bscr=662.19055&aq=2851373405714829161&elckey=-5878329800905829515",
+      "description": "&nbsp;...Des Plaines, IL \r\n$22 ‒ $23 Hourly \r\n D & A Services LLC is currently seeking a full time, <b>entry level Data Analyst </b>to join our Data Management team in Des Plaines, IL. \r\n About Us: \r\n D & A Services LLC is an Illinois Limited Liability corporation. The core Management...&nbsp;",
+      "posted_at": "2026-12-11T00:00:00",
+      "salary_min": 22,
+      "salary_max": 23,
+      "salary_currency": null,
+      "salary_period": "hour",
+      "salary_raw": "$22 - $23 per hour",
+      "source": "Jooble"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level",
+      "title": "Data Analyst (Entry-Level)",
+      "company": "Recidiviz",
+      "location": "Remote: United States",
+      "employment_type": "Full Time",
+      "seniority": null,
+      "url": "https://himalayas.app/companies/recidiviz/jobs/data-analyst-entry-level?utm_source=api",
+      "description": "Data Analyst Location: Remote, New York City, or Oakland, CA • Travel is encouraged approximately once per year to state partners within the continental USA, and occasionally required.",
+      "posted_at": "2026-12-01T16:53:47+00:00",
+      "salary_min": 85000,
+      "salary_max": 85000,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_raw": "85000-85000 USD",
+      "source": "Himalayas"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst",
+      "title": "Remote Telecom Expense Data Analyst",
+      "company": "Global Channel Management, Inc.",
+      "location": "Remote: United States",
+      "employment_type": "Full Time",
+      "seniority": null,
+      "url": "https://himalayas.app/companies/global-channel-management-inc/jobs/remote-telecom-expense-data-analyst?utm_source=api",
+      "description": "Remote Telecom Expense Data Analyst needs 1-5 years telecom expense management experience Remote Telecom Expense Data Analyst requires: Basic knowledge about different modes of telecommunication and how they generate expense to the company Junior role ServiceNow Telecom analyst Support role Accomplished time management skills, prioritizing large workloads, holding self and others accountable for their deliverables Excellent communication, observation, and analytical skills Accelerated Excel competency required to analyze, reconcile, and manipulate large amounts of data Ability to analyze expenses, identify patterns, and recommend actions to reduce cost Committed to building strong relationships with internal customers and external suppliers, excelling at stakeholder management Knowledge of accounting and financial management Understanding of invoice, allocation, and organizational hierarchy in relation to accounting practices Remote Telecom Expense Data Analyst duties: Takes direction/tasks from manager/team leads Interact with vendors Manage excel trackers Work in vendor portals Work closely with project implementation teams Partner with our TEM (Telecom Expense Management) Vendor: Inventory management Audit Reviews Reporting Research in both internal and external systems Asset management Reporting Data Analysis",
+      "posted_at": "2026-12-13T19:30:45+00:00",
+      "salary_min": 25,
+      "salary_max": 26,
+      "salary_currency": "USD",
+      "salary_period": "hour",
+      "salary_raw": "25-26 USD",
+      "source": "Himalayas"
+    },
+    {
+      "id": "himalayas:https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst",
+      "title": "Entry-Level Occupational Safety and Health Data Analyst",
+      "company": "ERG",
+      "location": "Remote: United States",
+      "employment_type": "Full Time",
+      "seniority": null,
+      "url": "https://himalayas.app/companies/erg/jobs/entry-level-occupational-safety-and-health-data-analyst?utm_source=api",
+      "description": "ERG is a research and consulting firm that provides a wide range of support to federal, state, and commercial clients.",
+      "posted_at": "2026-12-01T16:57:28+00:00",
+      "salary_min": 58000,
+      "salary_max": 70000,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_raw": "58000-70000 USD",
+      "source": "Himalayas"
+    }
+  ]
+}

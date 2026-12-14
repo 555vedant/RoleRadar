@@ -1,0 +1,440 @@
+{
+  "role": "Engineer",
+  "location": "Texas",
+  "seniority": "Entry level",
+  "work_mode": "On-site",
+  "generated_at": "2026-12-14T12:12:24.955948+00:00",
+  "summary": "We observed 8 matched postings for Engineer in Texas from Jooble. Findings below describe only these source-linked postings; they are not a complete market census.",
+  "summary_evidence_posting_ids": [
+    "jooble:6717885922981219313",
+    "jooble:4238110429064361810",
+    "jooble:2322180132657879561",
+    "jooble:901783487703610401",
+    "jooble:543961013583874207",
+    "jooble:-6149337590796721624",
+    "jooble:-7129306935938500685",
+    "jooble:6180492659443071042"
+  ],
+  "observed_postings": 8,
+  "observed_posting_ids": [
+    "jooble:6717885922981219313",
+    "jooble:4238110429064361810",
+    "jooble:2322180132657879561",
+    "jooble:901783487703610401",
+    "jooble:543961013583874207",
+    "jooble:-6149337590796721624",
+    "jooble:-7129306935938500685",
+    "jooble:6180492659443071042"
+  ],
+  "salary": {
+    "currency": "USD",
+    "period": "year",
+    "disclosed_postings": 2,
+    "disclosure_count": 0,
+    "disclosure_rate": 0.25,
+    "disclosure_evidence_posting_ids": [
+      "jooble:-6149337590796721624",
+      "jooble:-7129306935938500685",
+      "jooble:2322180132657879561",
+      "jooble:4238110429064361810",
+      "jooble:543961013583874207",
+      "jooble:6180492659443071042",
+      "jooble:6717885922981219313",
+      "jooble:901783487703610401"
+    ],
+    "disclosed_salary_posting_ids": [
+      "jooble:6180492659443071042",
+      "jooble:6717885922981219313"
+    ],
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "iqr": null,
+    "evidence_posting_ids": [],
+    "unavailable_reason": "Salary information was present, but no posting included both a usable currency and pay period."
+  },
+  "demand": {
+    "observed_postings": 8,
+    "dated_postings": 8,
+    "recency_window_days": 30,
+    "recent_postings": 8,
+    "recent_posting_rate": 1,
+    "dated_posting_ids": [
+      "jooble:-6149337590796721624",
+      "jooble:-7129306935938500685",
+      "jooble:2322180132657879561",
+      "jooble:4238110429064361810",
+      "jooble:543961013583874207",
+      "jooble:6180492659443071042",
+      "jooble:6717885922981219313",
+      "jooble:901783487703610401"
+    ],
+    "recent_posting_ids": [
+      "jooble:-6149337590796721624",
+      "jooble:-7129306935938500685",
+      "jooble:2322180132657879561",
+      "jooble:4238110429064361810",
+      "jooble:543961013583874207",
+      "jooble:6180492659443071042",
+      "jooble:6717885922981219313",
+      "jooble:901783487703610401"
+    ],
+    "top_employers": [
+      {
+        "employer": "Kiewit Corporation",
+        "posting_count": 2,
+        "share": 0.25,
+        "evidence_posting_ids": [
+          "jooble:2322180132657879561",
+          "jooble:6180492659443071042"
+        ]
+      },
+      {
+        "employer": "Apollo Technical",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:4238110429064361810"
+        ]
+      },
+      {
+        "employer": "BGE",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:543961013583874207"
+        ]
+      },
+      {
+        "employer": "GCP PAPER USA, INC",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:901783487703610401"
+        ]
+      },
+      {
+        "employer": "Jobot",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:6717885922981219313"
+        ]
+      },
+      {
+        "employer": "Techserv Engineering and Consulting",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:-7129306935938500685"
+        ]
+      },
+      {
+        "employer": "The Whiting-Turner Contracting Company",
+        "posting_count": 1,
+        "share": 0.125,
+        "evidence_posting_ids": [
+          "jooble:-6149337590796721624"
+        ]
+      }
+    ]
+  },
+  "top_skills": [
+    {
+      "skill": "Google Cloud",
+      "posting_count": 1,
+      "share": 0.125,
+      "evidence_posting_ids": [
+        "jooble:901783487703610401"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "label": "Posting recency (30 days)",
+      "finding": "8 of 8 postings with valid dates (100.0%) were posted within 30 days.",
+      "confidence": "Medium",
+      "supporting_postings": 8,
+      "evidence_posting_ids": [
+        "jooble:-6149337590796721624",
+        "jooble:-7129306935938500685",
+        "jooble:2322180132657879561",
+        "jooble:4238110429064361810",
+        "jooble:543961013583874207",
+        "jooble:6180492659443071042",
+        "jooble:6717885922981219313",
+        "jooble:901783487703610401"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Kiewit Corporation",
+      "finding": "Kiewit Corporation has 2 of 8 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 2,
+      "evidence_posting_ids": [
+        "jooble:2322180132657879561",
+        "jooble:6180492659443071042"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Apollo Technical",
+      "finding": "Apollo Technical has 1 of 8 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:4238110429064361810"
+      ]
+    },
+    {
+      "label": "Top hiring employer: BGE",
+      "finding": "BGE has 1 of 8 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:543961013583874207"
+      ]
+    },
+    {
+      "label": "Top hiring employer: GCP PAPER USA, INC",
+      "finding": "GCP PAPER USA, INC has 1 of 8 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:901783487703610401"
+      ]
+    },
+    {
+      "label": "Top hiring employer: Jobot",
+      "finding": "Jobot has 1 of 8 observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:6717885922981219313"
+      ]
+    },
+    {
+      "label": "Salary disclosure",
+      "finding": "2 of 8 observed postings disclosed pay (25.0%).",
+      "confidence": "Medium",
+      "supporting_postings": 8,
+      "evidence_posting_ids": [
+        "jooble:-6149337590796721624",
+        "jooble:-7129306935938500685",
+        "jooble:2322180132657879561",
+        "jooble:4238110429064361810",
+        "jooble:543961013583874207",
+        "jooble:6180492659443071042",
+        "jooble:6717885922981219313",
+        "jooble:901783487703610401"
+      ]
+    },
+    {
+      "label": "Demanded skill: Google Cloud",
+      "finding": "Google Cloud appears in 1 of 12% of observed postings.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "evidence_posting_ids": [
+        "jooble:901783487703610401"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Engineer",
+    "salary_band": "Insufficient evidence to recommend a salary band",
+    "skills_to_highlight": [
+      "Google Cloud"
+    ],
+    "salary_band_evidence_posting_ids": [],
+    "skills_evidence_posting_ids": [
+      "jooble:901783487703610401"
+    ]
+  },
+  "hiring_outlook": "Favourable",
+  "hiring_outlook_reason": "The source returned 8 matching postings, a modest observed sample; the label describes observed listing volume only.",
+  "hiring_outlook_evidence_posting_ids": [
+    "jooble:6717885922981219313",
+    "jooble:4238110429064361810",
+    "jooble:2322180132657879561",
+    "jooble:901783487703610401",
+    "jooble:543961013583874207",
+    "jooble:-6149337590796721624",
+    "jooble:-7129306935938500685",
+    "jooble:6180492659443071042"
+  ],
+  "run_notes": {
+    "initial_request": "Engineer, Texas",
+    "questions_asked": [
+      "What type of engineer do you mean?",
+      "Should I search all of Texas or a specific city/metro?"
+    ],
+    "answers_given": {},
+    "postings_analyzed": 8,
+    "assumptions": [
+      "The broad role was retained because no specialty was supplied.",
+      "The broad regional location was retained because no city was supplied."
+    ],
+    "limitations": [
+      "Salary for posting jooble:6717885922981219313 omitted currency or pay period and was excluded.",
+      "Salary for posting jooble:6180492659443071042 omitted currency or pay period and was excluded.",
+      "Employer counts cover named employers only; some source postings did not include an employer.",
+      "This integration uses Jooble for U.S.-based regional listings only; Jooble does not provide non-U.S. coverage here.",
+      "Himalayas is searched worldwide for remote listings without a country filter; it does not represent local on-site openings.",
+      "The date window uses Jooble's last-updated timestamps and Himalayas' publication dates.",
+      "Merged postings are deduplicated by canonical URL and company/title/location; Jooble records take precedence on duplicates.",
+      "Jooble totalCount is source-reported; Himalayas counts are fetched records, and provider counts are not additive after deduplication.",
+      "Job links are carried through from the source and may expire when a posting closes or is removed.",
+      "Jooble does not consistently label work arrangement; unmarked U.S. regional listings are included, while explicitly remote or hybrid listings are excluded.",
+      "Himalayas was not queried because it supplies remote listings, not on-site or hybrid inventory.",
+      "1 posting(s) with explicit title or experience seniority that did not match 'Entry level' were excluded.",
+      "9 posting(s) without explicit seniority evidence in their title or description were excluded to avoid an unverified level match.",
+      "Only 8 matched postings were returned against a target of 10; this is a source-limited observed sample, not a census."
+    ],
+    "extraction_warnings": [
+      "Gemini did not reproduce the approved search arguments; the exact approved arguments were used instead (NotFound).",
+      "Batch 1: deterministic taxonomy used; LLM extraction unavailable (NotFound)."
+    ],
+    "provider_totals": {
+      "Jooble": 33009
+    },
+    "provider": "Jooble",
+    "fx_source": "Frankfurter public FX API when currency conversion is required"
+  },
+  "evidence": [
+    {
+      "id": "jooble:6717885922981219313",
+      "title": "Junior Electrical Engineer",
+      "company": "Jobot",
+      "location": "Austin, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/6717885922981219313?p=1&pos=1&rgn=44&cid=26507&ckey=Entry+level+Engineer&jobAge=78&brelb=100&scr=431.615&bscr=431.615&aq=6725083076834961795&elckey=-3797492807181099760",
+      "description": "&nbsp;...Relocation to Bessemer, AL is required. <b>entry level </b>candidates are encouraged to apply. \r\n This Jobot Job is hosted by: Adrionna Roy...&nbsp;&nbsp;...place to build your career \r\n Job Details \r\n Building Systems <b>Engineer </b>/ Electrical Engineer \r\n Building Systems Program Manager \r\n Qualifications...&nbsp;",
+      "posted_at": "2026-12-11T00:00:00",
+      "salary_min": 80000,
+      "salary_max": 100000,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": "$80k - $100k",
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:4238110429064361810",
+      "title": "Entry Level Engineer",
+      "company": "Apollo Technical",
+      "location": "Dallas, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/desc/4238110429064361810?ckey=Entry+level+Engineer&rgn=44&pos=4&groupId=1540135547&elckey=-3797492807181099760&p=1&aq=6725083076834961795&cid=26507&jobAge=102&brelb=10&bscr=356.1686&scr=356.1686",
+      "description": "&nbsp;...Apollo Technical has an immediate need for an <b>Entry Level </b>Design <b>Engineer </b>in the DFW TX area. \r\n The Designer/Drafter will be required to prepare customer and manufacturing drawings designs. Will prepare drawings, 3d models, schematics, and bill of materials for production...&nbsp;",
+      "posted_at": "2026-12-10T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:2322180132657879561",
+      "title": "Piping Engineer Intern (Summer 2027) - Kiewit OGC Engineering",
+      "company": "Kiewit Corporation",
+      "location": "Houston, TX",
+      "employment_type": "Internship",
+      "seniority": null,
+      "url": "https://jooble.org/desc/2322180132657879561?ckey=Entry+level+Engineer&rgn=44&pos=6&groupId=1540135547&elckey=-3797492807181099760&p=1&aq=6725083076834961795&cid=26507&jobAge=54&brelb=110&bscr=351.73203&scr=351.73203",
+      "description": "&nbsp;...Requisition ID: 182880\r\n Job <b>Level:</b> \r\n Internship \r\n Department: \r\n Design <b>Engineering </b>\r\n Market: \r\n OGC \r\n Employment Type: \r\n Full Time Temporary \r\n Position...&nbsp;&nbsp;...Market:  Houston\n Job Segment:  Summer Internship, <b>Entry </b>Level Engineer, Construction, Design Engineer, Intern...&nbsp;",
+      "posted_at": "2026-12-12T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:901783487703610401",
+      "title": "Electrical Engineer I (Junior / Entry-Level) - Houston, TX",
+      "company": "GCP PAPER USA, INC",
+      "location": "New Caney, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/901783487703610401?p=1&pos=7&rgn=44&cid=26507&ckey=Entry+level+Engineer&jobAge=126&brelb=10&scr=346.01505&bscr=346.01505&aq=6725083076834961795&elckey=-3797492807181099760",
+      "description": "&nbsp;...Electrical <b>Engineer </b>I (Junior / <b>Entry-Level)</b> \r\n Company: GCP PAPER USA, Inc. \r\n Location: Houston/New Caney, TX \r\n Job Type: Full-Time, Salaried \r\n FLSA Status: Exempt  \r\n  Job Summary \r\n The Electrical Engineer I (Junior / Entry-Level) is an entry-level professional...&nbsp;",
+      "posted_at": "2026-12-09T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:543961013583874207",
+      "title": "AUSTIN - Junior Electrical Power Engineer",
+      "company": "BGE",
+      "location": "Austin, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/543961013583874207?p=1&pos=11&rgn=44&cid=26507&ckey=Entry+level+Engineer&jobAge=78&brelb=10&scr=336.47696&bscr=336.47696&aq=6725083076834961795&elckey=-3797492807181099760",
+      "description": "&nbsp;...Your future begins here! BGE, Inc  .  is a nationwide civil <b>engineering </b>consulting firm offering diverse career opportunities in a wide...&nbsp;&nbsp;...Summary \r\n The Junior Electrical Power Engineer is an <b>entry level </b>engineer who supports the delivery of electrical engineering...&nbsp;",
+      "posted_at": "2026-12-11T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-6149337590796721624",
+      "title": "Entry Level Engineer",
+      "company": "The Whiting-Turner Contracting Company",
+      "location": "Austin, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-6149337590796721624?p=1&pos=12&rgn=44&cid=26507&ckey=Entry+level+Engineer&jobAge=30&brelb=10&scr=334.8144&bscr=334.8144&aq=6725083076834961795&elckey=-3797492807181099760",
+      "description": "&nbsp;...<b>Entry Level Engineer </b>\r\n Construction Operations \r\n5800 Granite Parkway, Suite 300, Plano, Texas \r\n Additional Locations: \r\n \r\n~757 N. Eldridge Parkway, Suite 700, Houston, \r\n~17115 San Pedro Avenue Suite 120, San Antonio, \r\n~6100 South Yale Avenue, Suite 2020, Tulsa,...&nbsp;",
+      "posted_at": "2026-12-13T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:-7129306935938500685",
+      "title": "Engineer",
+      "company": "Techserv Engineering and Consulting",
+      "location": "Tyler, TX",
+      "employment_type": null,
+      "seniority": null,
+      "url": "https://jooble.org/away/-7129306935938500685?p=1&pos=13&rgn=44&cid=26507&ckey=Entry+level+Engineer&jobAge=102&brelb=10&scr=334.03256&bscr=334.03256&aq=6725083076834961795&elckey=-3797492807181099760",
+      "description": "&nbsp;...<b>Engineer </b>\r\n Title: Engineer \r\n Location: Tyler, TX \r\n Department: Engineering \r\n In-Office Position \r\n General Summary: Engineers will...&nbsp;&nbsp;.... Bachelor of Science in a field of engineering required. <b>Entry-Level </b>Position; 0-2 years of engineering experience. Ability to work...&nbsp;",
+      "posted_at": "2026-12-10T00:00:00",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "salary_raw": null,
+      "source": "Jooble"
+    },
+    {
+      "id": "jooble:6180492659443071042",
+      "title": "Geotechnical Engineer Intern - Kiewit Infrastructure Engineers (Summer 2027)",
+      "company": "Kiewit Corporation",
+      "location": "Houston, TX",
+      "employment_type": "Internship",
+      "seniority": null,
+      "url": "https://jooble.org/desc/6180492659443071042?ckey=Entry+level+Engineer&rgn=44&pos=20&groupId=1540135547&elckey=-3797492807181099760&p=1&aq=6725083076834961795&cid=26507&jobAge=78&brelb=110&bscr=323.776&scr=323.776",
+      "description": "&nbsp;...Requisition ID:  182190 Job <b>Level:</b>  Internship \r\n Home District/Group:  Kiewit Infrastructure <b>Engineers </b>\r\n Department:  Design Engineering \r\n Market:  Transportation...&nbsp;&nbsp;...Engineering, Construction, Summer Internship, Design Engineer, Geology, Engineering, <b>Entry </b>Level...&nbsp;",
+      "posted_at": "2026-12-11T00:00:00",
+      "salary_min": 20,
+      "salary_max": 25,
+      "salary_currency": null,
+      "salary_period": "hour",
+      "salary_raw": "$20 - $25 per hour",
+      "source": "Jooble"
+    }
+  ]
+}
